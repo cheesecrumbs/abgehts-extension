@@ -6,8 +6,13 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
+    "build:firefox": "node build.mjs firefox",
+    "build:chrome": "node build.mjs chrome",
     "test": "node --test",
-    "start": "npm run build && web-ext run -s dist --firefox=/Applications/Firefox.app/Contents/MacOS/firefox --start-url \"file://$PWD/test/test-page.html\""
+    "start": "node scripts/start.mjs firefox",
+    "start:firefox": "node scripts/start.mjs firefox",
+    "start:chrome": "node scripts/start.mjs chrome",
+    "package": "npm run build && web-ext build -s dist/firefox -a web-ext-artifacts --filename \"abgehts-firefox-{version}.zip\" --overwrite-dest && web-ext build -s dist/chrome -a web-ext-artifacts --filename \"abgehts-chrome-{version}.zip\" --overwrite-dest"
   },
   "devDependencies": {
     "esbuild": "^0.28.2",
