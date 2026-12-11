@@ -212,3 +212,47 @@ test('the walk yields to the caller on stretches without text', () => {
   assert.ok(walkerItems.filter((n) => n === null).length >= 10);
   assert.equal(collectTextNodes(doc.body).length, 1);
 });
+
+test('revert() restores original text, including text converted after a mutation', async () => {
+  const doc = setup('<p>banana <b>bar</b></p><p>plain</p>');
+  const { done, revert } = startTextTransformer(doc.body, aToX);
+  await done;
+  const div = doc.createElement('div');
+  div.textContent = 'cat';
+  doc.body.append(div);
+  const text = doc.querySelector('b').firstChild;
+  text.nodeValue = 'jam';
+  await settle();
+  assert.equal(doc.body.innerHTML, '<p>bXnXnX <b>jXm</b></p><p>plXin</p><div>cXt</div>');
+  revert();
+  assert.equal(doc.body.innerHTML, '<p>banana <b>jam</b></p><p>plain</p><div>cat</div>');
+});
+
+test('revert() leaves nodes alone that the page changed after conversion', async () => {
+  const doc = setup('<p id="a">a</p><p id="b">a</p>');
+  const { done, revert } = startTextTransformer(doc.body, aToX);
+  await done;
+  // Change and revert in one go, before the observer can convert the new text.
+  doc.getElementById('b').firstChild.nodeValue = 'page text';
+  revert();
+  await settle();
+  assert.equal(doc.getElementById('a').textContent, 'a');
+  assert.equal(doc.getElementById('b').textContent, 'page text');
+});
+
+test('no conversion happens after revert()', async () => {
+  const doc = setup('<p>a</p>');
+  const transform = countingTransform(aToX);
+  const { done, revert } = startTextTransformer(doc.body, transform);
+  await done;
+  revert();
+  const calls = transform.calls;
+  const extra = doc.createElement('p');
+  extra.textContent = 'banana';
+  doc.body.append(extra);
+  doc.querySelector('p').firstChild.nodeValue = 'cat';
+  await settle();
+  assert.equal(extra.textContent, 'banana');
+  assert.equal(doc.querySelector('p').textContent, 'cat');
+  assert.equal(transform.calls, calls);
+});
