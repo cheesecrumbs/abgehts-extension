@@ -1,0 +1,49 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "**.md"
+      - "docs/**"
+
+# Two quick merges run one after the other, so each gets its own version.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # next-version reads the existing tags
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Compute version
+        id: version
+        run: echo "version=$(node scripts/next-version.mjs)" >> "$GITHUB_OUTPUT"
+      - name: Build and package
+        env:
+          EXTENSION_VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          npm run build
+          for target in firefox chrome; do
+            npx web-ext build --source-dir "dist/$target" --artifacts-dir web-ext-artifacts \
+              --filename "abgehts-$target-$EXTENSION_VERSION.zip" --overwrite-dest
+          done
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          gh release create "v$VERSION" web-ext-artifacts/*.zip \
+            --target "$GITHUB_SHA" --title "v$VERSION" --generate-notes
