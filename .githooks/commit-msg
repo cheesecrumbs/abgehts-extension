@@ -1,0 +1,12 @@
+#!/bin/sh
+# Rejects commit messages that are not emojified with the repo's own transformer.
+root=$(git rev-parse --show-toplevel) || exit 1
+tmp=$(mktemp "${TMPDIR:-/tmp}/commit-msg.XXXXXX") || exit 1
+trap 'rm -f "$tmp"' EXIT
+git stripspace --strip-comments < "$1" > "$tmp"
+if ! node "$root/scripts/emojify.mjs" --check --file "$tmp" --mode plain; then
+  echo >&2
+  echo "commit-msg: the message is not emojified. Transform it first, for example:" >&2
+  echo '  msg=$(node scripts/emojify.mjs "Your message") && git commit -m "$msg"' >&2
+  exit 1
+fi
