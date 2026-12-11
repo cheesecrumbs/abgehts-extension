@@ -1,9 +1,10 @@
 import { build } from "esbuild";
-import { cp, mkdir, rm } from "node:fs/promises";
+import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
+import { TARGETS, mergeManifest } from "./scripts/targets.mjs";
 
 const SRC = "src/extension";
-const OUT = "dist";
+const DIST = "dist";
 
 const ENTRY_POINTS = {
   content: `${SRC}/content.js`,
@@ -12,35 +13,76 @@ const ENTRY_POINTS = {
 };
 
 const STATIC_FILES = [
-  "manifest.json",
   "options/options.html",
   "options/options.css",
   "icons"
 ];
 
-async function bundleScripts() {
+/**
+ * @param {string} file path relative to SRC
+ * @returns {Promise<Record<string, unknown>>}
+ */
+async function readJson(file) {
+  return JSON.parse(await readFile(`${SRC}/${file}`, "utf8"));
+}
+
+/**
+ * @param {string} esbuildTarget
+ * @param {string} outdir
+ */
+async function bundleScripts(esbuildTarget, outdir) {
   await build({
     entryPoints: ENTRY_POINTS,
-    outdir: OUT,
+    outdir,
     bundle: true,
     format: "iife",
-    target: ["firefox109"],
+    target: [esbuildTarget],
     minify: true,
     legalComments: "none"
   });
 }
 
-async function copyStaticFiles() {
+/**
+ * @param {string} overlayFile
+ * @param {string} outdir
+ */
+async function writeManifest(overlayFile, outdir) {
+  const [base, overlay] = await Promise.all([readJson("manifest.json"), readJson(overlayFile)]);
+  const manifest = mergeManifest(base, overlay);
+  await writeFile(`${outdir}/manifest.json`, `${JSON.stringify(manifest, null, 2)}\n`);
+}
+
+/** @param {string} outdir */
+async function copyStaticFiles(outdir) {
   await Promise.all(
     STATIC_FILES.map(async (file) => {
-      // Create the parent folder first (e.g. dist/options/).
-      await mkdir(dirname(`${OUT}/${file}`), { recursive: true });
-      await cp(`${SRC}/${file}`, `${OUT}/${file}`, { force: true, recursive: true });
+      // Create the parent folder first (e.g. dist/<target>/options/).
+      await mkdir(dirname(`${outdir}/${file}`), { recursive: true });
+      await cp(`${SRC}/${file}`, `${outdir}/${file}`, { force: true, recursive: true });
     })
   );
 }
 
-await rm(OUT, { recursive: true, force: true });
-await bundleScripts();
-await copyStaticFiles();
-console.log(`Built extension into ${OUT}/`);
+/** @param {string} name a key of TARGETS */
+async function buildTarget(name) {
+  const { esbuildTarget, overlay } = TARGETS[name];
+  const outdir = `${DIST}/${name}`;
+  await rm(outdir, { recursive: true, force: true });
+  await mkdir(outdir, { recursive: true });
+  await bundleScripts(esbuildTarget, outdir);
+  await Promise.all([writeManifest(overlay, outdir), copyStaticFiles(outdir)]);
+  console.log(`Built ${name} extension into ${outdir}/`);
+}
+
+/**
+ * @param {string | undefined} requested
+ * @returns {string[]}
+ */
+function resolveTargets(requested) {
+  if (requested === undefined) return Object.keys(TARGETS);
+  if (Object.hasOwn(TARGETS, requested)) return [requested];
+  console.error(`Unknown target "${requested}". Valid targets: ${Object.keys(TARGETS).join(", ")}`);
+  process.exit(1);
+}
+
+await Promise.all(resolveTargets(process.argv[2]).map(buildTarget));
