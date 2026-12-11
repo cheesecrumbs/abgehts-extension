@@ -74,6 +74,24 @@ Every pull request runs the tests and builds the Firefox and Chrome extensions (
 The Firefox build is also checked with `web-ext lint`. You can download each build's zip from the run's
 artifacts.
 
+```mermaid
+flowchart LR
+  subgraph PR["Pull request"]
+    direction LR
+    pr([PR opened / updated]) --> test[test<br/>npm test]
+    pr --> bf["build (firefox)<br/>build · web-ext lint · zip"]
+    pr --> bc["build (chrome)<br/>build · zip"]
+    test & bf & bc --> merge{all green?<br/>merge allowed}
+  end
+  subgraph MAIN["Push to main"]
+    direction LR
+    push([merge to main]) --> ci[CI: test + both builds]
+    push --> rel[release<br/>npm test · next version · build · zip]
+    rel --> gh[(GitHub Release vX.Y.Z<br/>firefox + chrome zips)]
+  end
+  merge --> push
+```
+
 Every merge to `main` publishes a GitHub Release with both zips (`.github/workflows/release.yml`). Pushes that
 only change Markdown or `docs/` don't publish one. The release workflow picks the version this way:
 
