@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>abgehts: manual test page</title>
+  <style>
+    body { font: 16px/1.5 system-ui, sans-serif; max-width: 60rem; margin: 2rem auto; padding: 0 1rem; color: #222; }
+    h2 { margin-top: 2.5rem; border-bottom: 1px solid #ccc; }
+    table { border-collapse: collapse; width: 100%; margin: 0.5rem 0 1rem; }
+    th, td { border: 1px solid #ddd; padding: 0.3rem 0.6rem; text-align: left; vertical-align: top; }
+    th { background: #f4f4f4; }
+    td:first-child { width: 50%; font-size: 1.2em; }
+    code, pre { font-size: 1.2em; background: #f7f7f7; }
+    .note { color: #555; font-size: 0.9em; }
+    .zwnj { display: inline-block; width: 2px; height: 1em; background: #e44; vertical-align: middle; }
+    .box { border: 1px dashed #aaa; padding: 0.5rem; margin: 0.5rem 0; }
+    #hidden-target { display: none; }
+    #hidden-target.shown { display: block; }
+    #rows { max-height: 20rem; overflow: auto; }
+  </style>
+</head>
+<body>
+  <h1>abgehts: manual test page</h1>
+  <p>
+    Load the extension, then click its toolbar button. Text in the <strong>Input</strong> column should be
+    replaced. The <strong>Expected</strong> column is in a <code>&lt;code&gt;</code> element, which the
+    extension leaves alone, so it stays readable as a reference. Headings and labels on this page will be
+    converted too; that is expected.
+  </p>
+
+  <section id="tier-letters">
+    <h2>Tier: Single letters (A, B, O, P, M, i)</h2>
+    <p class="note">Expected values assume all default tiers are on (chaos off).</p>
+    <table>
+      <thead><tr><th>Input</th><th>Expected</th></tr></thead>
+      <tbody>
+        <tr><td>A</td><td><code>🅰️</code></td></tr>
+        <tr><td>B</td><td><code>🅱️</code></td></tr>
+        <tr><td>O</td><td><code>🅾️</code></td></tr>
+        <tr><td>P</td><td><code>🅿️</code></td></tr>
+        <tr><td>M</td><td><code>Ⓜ️</code></td></tr>
+        <tr><td>I</td><td><code>ℹ️</code></td></tr>
+        <tr><td>a</td><td><code>🅰️</code></td></tr>
+        <tr><td>b</td><td><code>🅱️</code></td></tr>
+        <tr><td>o</td><td><code>🅾️</code></td></tr>
+        <tr><td>p</td><td><code>🅿️</code></td></tr>
+        <tr><td>m</td><td><code>Ⓜ️</code></td></tr>
+        <tr><td>i</td><td><code>ℹ️</code></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="tier-sequences">
+    <h2>Tier: Letter sequences (OK, SOS, COOL, …)</h2>
+    <p class="note">Expected values assume all default tiers are on (chaos off).</p>
+    <table>
+      <thead><tr><th>Input</th><th>Expected</th></tr></thead>
+      <tbody>
+        <tr><td>1234</td><td><code>🔢</code></td></tr>
+        <tr><td>AB</td><td><code>🆎</code></td></tr>
+        <tr><td>CL</td><td><code>🆑</code></td></tr>
+        <tr><td>COOL</td><td><code>🆒</code></td></tr>
+        <tr><td>FREE</td><td><code>🆓</code></td></tr>
+        <tr><td>ID</td><td><code>🆔</code></td></tr>
+        <tr><td>NEW</td><td><code>🆕</code></td></tr>
+        <tr><td>NG</td><td><code>🆖</code></td></tr>
+        <tr><td>OK</td><td><code>🆗</code></td></tr>
+        <tr><td>SOS</td><td><code>🆘</code></td></tr>
+        <tr><td>UP!</td><td><code>🆙</code></td></tr>
+        <tr><td>UP</td><td><code>🆙</code></td></tr>
+        <tr><td>VS</td><td><code>🆚</code></td></tr>
+        <tr><td>ATM</td><td><code>🏧</code></td></tr>
+        <tr><td>WC</td><td><code>🚾</code></td></tr>
+        <tr><td>TOP</td><td><code>🔝</code></td></tr>
+        <tr><td>BACK</td><td><code>🔙</code></td></tr>
+        <tr><td>END</td><td><code>🔚</code></td></tr>
+        <tr><td>ON!</td><td><code>🔛</code></td></tr>
+        <tr><td>ON</td><td><code>🔛</code></td></tr>
+        <tr><td>SOON</td><td><code>🔜</code></td></tr>
+        <tr><td>TM</td><td><code>™️</code></td></tr>
+        <tr><td>(C)</td><td><code>©️</code></td></tr>
+        <tr><td>©</td><td><code>©️</code></td></tr>
+        <tr><td>(R)</td><td><code>®️</code></td></tr>
+        <tr><td>®</td><td><code>®️</code></td></tr>
+        <tr><td>ABCD</td><td><code>🔠</code></td></tr>
+        <tr><td>abcd</td><td><code>🔡</code></td></tr>
+        <tr><td>abc</td><td><code>🔤</code></td></tr>
+        <tr><td>ok</td><td><code>🆗</code></td></tr>
+        <tr><td>Ok</td><td><code>🆗</code></td></tr>
+        <tr><td>sos</td><td><code>🆘</code></td></tr>
+        <tr><td>cool</td><td><code>🆒</code></td></tr>
+        <tr><td>up!</td><td><code>🆙</code></td></tr>
+        <tr><td>tm</td><td><code>™️</code></td></tr>
+        <tr><td>(c)</td><td><code>©️</code></td></tr>
+        <tr><td>(r)</td><td><code>®️</code></td></tr>
+        <tr><td>Abcd</td><td><code>🆎cd</code></td></tr>
+        <tr><td>aBc</td><td><code>🆎c</code></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="tier-digits">
+    <h2>Tier: Digits and keycaps (0–9, 10, 100, #, *)</h2>
+    <p class="note">Expected values assume all default tiers are on (chaos off).</p>
+    <table>
+      <thead><tr><th>Input</th><th>Expected</th></tr></thead>
+      <tbody>
+        <tr><td>0</td><td><code>0️⃣</code></td></tr>
+        <tr><td>1</td><td><code>1️⃣</code></td></tr>
+        <tr><td>2</td><td><code>2️⃣</code></td></tr>
+        <tr><td>3</td><td><code>3️⃣</code></td></tr>
+        <tr><td>4</td><td><code>4️⃣</code></td></tr>
+        <tr><td>5</td><td><code>5️⃣</code></td></tr>
+        <tr><td>6</td><td><code>6️⃣</code></td></tr>
+        <tr><td>7</td><td><code>7️⃣</code></td></tr>
+        <tr><td>8</td><td><code>8️⃣</code></td></tr>
+        <tr><td>9</td><td><code>9️⃣</code></td></tr>
+        <tr><td>10</td><td><code>🔟</code></td></tr>
+        <tr><td>100</td><td><code>💯</code></td></tr>
+        <tr><td>#</td><td><code>#️⃣</code></td></tr>
+        <tr><td>*</td><td><code>*️⃣</code></td></tr>
+        <tr><td>1000</td><td><code>💯0️⃣</code></td></tr>
+        <tr><td>101</td><td><code>🔟1️⃣</code></td></tr>
+        <tr><td>42</td><td><code>4️⃣2️⃣</code></td></tr>
+        <tr><td>0#*</td><td><code>0️⃣#️⃣*️⃣</code></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="tier-punctuation">
+    <h2>Tier: Punctuation and math (! ? + - = …)</h2>
+    <p class="note">Expected values assume all default tiers are on (chaos off).</p>
+    <table>
+      <thead><tr><th>Input</th><th>Expected</th></tr></thead>
+      <tbody>
+        <tr><td>!!</td><td><code>‼️</code></td></tr>
+        <tr><td>!?</td><td><code>⁉️</code></td></tr>
+        <tr><td>!</td><td><code>❗</code></td></tr>
+        <tr><td>?</td><td><code>❓</code></td></tr>
+        <tr><td>+</td><td><code>➕</code></td></tr>
+        <tr><td>-</td><td><code>➖</code></td></tr>
+        <tr><td>÷</td><td><code>➗</code></td></tr>
+        <tr><td>×</td><td><code>✖️</code></td></tr>
+        <tr><td>=</td><td><code>🟰</code></td></tr>
+        <tr><td>~</td><td><code>〰️</code></td></tr>
+        <tr><td>!!!</td><td><code>‼️❗</code></td></tr>
+        <tr><td>!?!</td><td><code>⁉️❗</code></td></tr>
+        <tr><td>???</td><td><code>❓❓❓</code></td></tr>
+        <tr><td>2+2=4</td><td><code>2️⃣➕2️⃣🟰4️⃣</code></td></tr>
+        <tr><td>3×3÷1-0</td><td><code>3️⃣✖️3️⃣➗1️⃣➖0️⃣</code></td></tr>
+        <tr><td>~~</td><td><code>〰️〰️</code></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="tier-cjk">
+    <h2>Tier: CJK characters (月, 空, 可, …)</h2>
+    <p class="note">Expected values assume all default tiers are on (chaos off).</p>
+    <table>
+      <thead><tr><th>Input</th><th>Expected</th></tr></thead>
+      <tbody>
+        <tr><td>月</td><td><code>🈷️</code></td></tr>
+        <tr><td>得</td><td><code>🉐</code></td></tr>
+        <tr><td>満</td><td><code>🈵</code></td></tr>
+        <tr><td>割</td><td><code>🈹</code></td></tr>
+        <tr><td>禁</td><td><code>🈲</code></td></tr>
+        <tr><td>合</td><td><code>🈴</code></td></tr>
+        <tr><td>営</td><td><code>🈺</code></td></tr>
+        <tr><td>指</td><td><code>🈯</code></td></tr>
+        <tr><td>空</td><td><code>🈳</code></td></tr>
+        <tr><td>可</td><td><code>🉑</code></td></tr>
+        <tr><td>有</td><td><code>🈶</code></td></tr>
+        <tr><td>無</td><td><code>🈚</code></td></tr>
+        <tr><td>申</td><td><code>🈸</code></td></tr>
+        <tr><td>秘</td><td><code>㊙️</code></td></tr>
+        <tr><td>祝</td><td><code>㊗️</code></td></tr>
+        <tr><td>ココ</td><td><code>🈁</code></td></tr>
+        <tr><td>サ</td><td><code>🈂️</code></td></tr>
+        <tr><td>ココココ</td><td><code>🈁🈁</code></td></tr>
+        <tr><td>コ</td><td><code>コ</code></td></tr>
+        <tr><td>月曜日</td><td><code>🈷️曜日</code></td></tr>
+        <tr><td>空き有り</td><td><code>🈳き🈶り</code></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="tier-chaos">
+    <h2>Tier: Chaos mode (⭕ ❌ 💤 🔞 and 🇦–🇿 for every other letter)</h2>
+    <p class="note">Enable <strong>Chaos mode</strong> in the extension options first. Expected values assume the default tiers <em>plus</em> chaos (chaos ⭕ overrides 🅾️; other letters become regional indicators, separated by U+200C, shown as <span class="zwnj">‌</span>, when adjacent).</p>
+    <table>
+      <thead><tr><th>Input</th><th>Expected</th></tr></thead>
+      <tbody>
+        <tr><td>18</td><td><code>🔞</code></td></tr>
+        <tr><td>O</td><td><code>⭕</code></td></tr>
+        <tr><td>X</td><td><code>❌</code></td></tr>
+        <tr><td>ZZZ</td><td><code>💤</code></td></tr>
+        <tr><td>ZZ</td><td><code>💤</code></td></tr>
+        <tr><td>o</td><td><code>⭕</code></td></tr>
+        <tr><td>x</td><td><code>❌</code></td></tr>
+        <tr><td>zzz</td><td><code>💤</code></td></tr>
+        <tr><td>zz</td><td><code>💤</code></td></tr>
+        <tr><td>zzzz</td><td><code>💤🇿</code></td></tr>
+        <tr><td>Zz</td><td><code>💤</code></td></tr>
+        <tr><td>180</td><td><code>🔞0️⃣</code></td></tr>
+        <tr><td>DE</td><td><code>🇩<span class="zwnj" title="U+200C">‌</span>🇪</code></td></tr>
+        <tr><td>de</td><td><code>🇩<span class="zwnj" title="U+200C">‌</span>🇪</code></td></tr>
+        <tr><td>ATHENS</td><td><code>🅰️🇹<span class="zwnj" title="U+200C">‌</span>🇭<span class="zwnj" title="U+200C">‌</span>🇪<span class="zwnj" title="U+200C">‌</span>🇳<span class="zwnj" title="U+200C">‌</span>🇸</code></td></tr>
+        <tr><td>Hello World</td><td><code>🇭<span class="zwnj" title="U+200C">‌</span>🇪<span class="zwnj" title="U+200C">‌</span>🇱<span class="zwnj" title="U+200C">‌</span>🇱⭕ 🇼⭕🇷<span class="zwnj" title="U+200C">‌</span>🇱<span class="zwnj" title="U+200C">‌</span>🇩</code></td></tr>
+        <tr><td>XOXO</td><td><code>❌⭕❌⭕</code></td></tr>
+        <tr><td>Lizzy</td><td><code>🇱ℹ️💤🇾</code></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="overlaps">
+    <h2>Overlaps</h2>
+    <p class="note">Longest match first, single pass. Expected values assume the default tiers (chaos off).</p>
+    <table>
+      <thead><tr><th>Input</th><th>Expected</th></tr></thead>
+      <tbody>
+        <tr><td>SOS</td><td><code>🆘</code></td></tr>
+        <tr><td>COOL</td><td><code>🆒</code></td></tr>
+        <tr><td>OK</td><td><code>🆗</code></td></tr>
+        <tr><td>ok</td><td><code>🆗</code></td></tr>
+        <tr><td>100</td><td><code>💯</code></td></tr>
+        <tr><td>10</td><td><code>🔟</code></td></tr>
+        <tr><td>1</td><td><code>1️⃣</code></td></tr>
+        <tr><td>ABCD</td><td><code>🔠</code></td></tr>
+        <tr><td>abcd</td><td><code>🔡</code></td></tr>
+        <tr><td>abc</td><td><code>🔤</code></td></tr>
+        <tr><td>ABC</td><td><code>🆎C</code></td></tr>
+        <tr><td>!!</td><td><code>‼️</code></td></tr>
+        <tr><td>!?</td><td><code>⁉️</code></td></tr>
+        <tr><td>Abspann</td><td><code>🆎s🅿️🅰️nn</code></td></tr>
+        <tr><td>Ablenkung</td><td><code>🆎lenku🆖</code></td></tr>
+        <tr><td>abgehts</td><td><code>🆎gehts</code></td></tr>
+        <tr><td>SOON</td><td><code>🔜</code></td></tr>
+        <tr><td>BACKEND</td><td><code>🔙🔚</code></td></tr>
+        <tr><td>UPON</td><td><code>🆙🔛</code></td></tr>
+        <tr><td>1234</td><td><code>🔢</code></td></tr>
+        <tr><td>12345</td><td><code>🔢5️⃣</code></td></tr>
+        <tr><td>18</td><td><code>1️⃣8️⃣</code></td></tr>
+        <tr><td>Click OK to go back to the top of the page, then try the 100 cool new items!</td><td><code>🆑ℹ️ck 🆗 t🅾️ g🅾️ 🔙 t🅾️ the 🔝 🅾️f the 🅿️🅰️ge, then try the 💯 🆒 🆕 ℹ️teⓂ️s❗</code></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="untouched">
+    <h2>Must stay untouched</h2>
+    <p class="note">Every element below contains <code>OK SOS 100 ABC</code> and must still read exactly that after the extension runs.</p>
+    <div class="box"><label>textarea: <textarea id="u-textarea">OK SOS 100 ABC</textarea></label></div>
+    <div class="box"><label>input: <input id="u-input" type="text" value="OK SOS 100 ABC"></label></div>
+    <div class="box"><label>select: <select id="u-select"><option>OK SOS 100 ABC</option><option>OK SOS 100 ABC (2)</option></select></label></div>
+    <div class="box">code: <code id="u-code">OK SOS 100 ABC</code></div>
+    <div class="box">pre:<pre id="u-pre">OK SOS 100 ABC</pre></div>
+    <div class="box">contenteditable: <div id="u-editable" contenteditable="true">OK SOS 100 ABC <span>OK SOS 100 ABC</span></div></div>
+    <div class="box">svg text:
+      <svg width="240" height="30" role="img" aria-label="svg text"><text id="u-svg" x="0" y="20">OK SOS 100 ABC</text></svg>
+    </div>
+    <script id="u-script">/* no-op */ var abgehtsUntouched = "OK SOS 100 ABC";</script>
+    <p><button type="button" id="btn-check">Check untouched elements</button> <code id="check-result"></code></p>
+  </section>
+
+  <section id="dynamic">
+    <h2>Dynamic content</h2>
+    <p class="note">Click a button after the extension has run. New text should be converted automatically.</p>
+    <p>
+      <button type="button" id="btn-append">Append paragraph</button>
+      expected: <code>🆗 🆘 🆒 💯 🅰️t 🅰️ 🆕 n🅾️de</code>
+    </p>
+    <div id="append-target"></div>
+    <p>
+      <button type="button" id="btn-change">Change existing text</button>
+      expected: <code>🆕 🔝 🔟</code>
+    </p>
+    <p>Target: <span id="change-target">this text will be replaced</span></p>
+    <p>
+      <button type="button" id="btn-rows">Add 2000 rows</button>
+      expected per row (row 7 shown): <code>R🅾️w 7️⃣: 🆗 🆘 🔤 7️⃣ ⁉️</code>
+      <code id="rows-result"></code>
+    </p>
+    <p class="note">Performance check: scrolling and clicking should stay smooth while the rows are converted.</p>
+    <ul id="rows"></ul>
+  </section>
+
+  <section id="hidden">
+    <h2>Hidden element</h2>
+    <p class="note">The element below starts with <code>display: none</code>. When revealed it should already show the converted text: <code>🆗</code></p>
+    <p><button type="button" id="btn-reveal">Reveal hidden element</button></p>
+    <div id="hidden-target">OK</div>
+  </section>
+
+  <script>
+    (function () {
+      var UNTOUCHED = "OK SOS 100 ABC";
+      var $ = function (id) { return document.getElementById(id); };
+
+      function checkUntouched() {
+        var values = {
+          textarea: $("u-textarea").value,
+          input: $("u-input").value,
+          select: $("u-select").options[0].text,
+          code: $("u-code").textContent,
+          pre: $("u-pre").textContent,
+          contenteditable: $("u-editable").firstChild.textContent.trim(),
+          svg: $("u-svg").textContent,
+          script: window.abgehtsUntouched
+        };
+        var bad = Object.keys(values).filter(function (k) { return values[k] !== UNTOUCHED; });
+        $("check-result").textContent = bad.length ? "changed: " + bad.join(", ") : "all untouched";
+      }
+
+      function appendParagraph() {
+        var p = document.createElement("p");
+        p.textContent = "OK SOS COOL 100 at a new node";
+        $("append-target").appendChild(p);
+      }
+
+      function addRows() {
+        var fragment = document.createDocumentFragment();
+        for (var i = 1; i <= 2000; i++) {
+          var li = document.createElement("li");
+          li.textContent = "Row " + i + ": OK SOS abc " + i + " !?";
+          fragment.appendChild(li);
+        }
+        var start = performance.now();
+        $("rows").appendChild(fragment);
+        requestAnimationFrame(function () {
+          $("rows-result").textContent = "(next frame after " + Math.round(performance.now() - start) + " ms)";
+        });
+      }
+
+      $("btn-check").addEventListener("click", checkUntouched);
+      $("btn-append").addEventListener("click", appendParagraph);
+      $("btn-change").addEventListener("click", function () { $("change-target").textContent = "NEW TOP 10"; });
+      $("btn-rows").addEventListener("click", addRows);
+      $("btn-reveal").addEventListener("click", function () { $("hidden-target").classList.add("shown"); });
+    })();
+  </script>
+</body>
+</html>
