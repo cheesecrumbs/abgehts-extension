@@ -1,7 +1,7 @@
 import { isInsideSkipped, isSkippedElement } from './skip-rules.js';
 
-// NodeFilter constants (fixed by the DOM spec), inlined so the module does not
-// depend on a NodeFilter global.
+// NodeFilter c🔛st🅰️nts (fℹ️xed 🅱️y the D🅾️Ⓜ️ s🅿️ec), ℹ️nlℹ️ned s🅾️ the Ⓜ️🅾️dule d🅾️es n🅾️t
+// de🅿️🔚 🔛 🅰️ NodeFilter gl🅾️🅱️🅰️l.
 const SHOW_ELEMENT = 0x1;
 const SHOW_TEXT = 0x4;
 const FILTER_ACCEPT = 1;
@@ -19,9 +19,9 @@ export function hasNonWhitespace(text) {
 }
 
 /**
- * TreeWalker filter: prune skip zones, visit everything else. Filtering out
- * elements and whitespace happens in the generator instead, so every visited
- * node returns control to the caller and its time budget covers the whole walk.
+ * TreeWalker fℹ️lter: 🅿️rune skℹ️🅿️ z🔛es, vℹ️sℹ️t everythℹ️🆖 else. Fℹ️lterℹ️🆖 🅾️ut
+ * eleⓂ️ents 🅰️nd whℹ️tes🅿️🅰️ce h🅰️🅿️🅿️ens ℹ️n the gener🅰️t🅾️r ℹ️nste🅰️d, s🅾️ every vℹ️sℹ️ted
+ * n🅾️de returns c🔛tr🅾️l t🅾️ the c🅰️ller 🅰️nd ℹ️ts tℹ️Ⓜ️e 🅱️udget c🅾️vers the wh🅾️le w🅰️lk.
  * @param {Node} node
  * @returns {number}
  */
@@ -39,9 +39,9 @@ function isTransformableText(node) {
 }
 
 /**
- * Lazily walks root, yielding each transformable text node and null for every
- * other visited node. The nulls let runInChunks check its budget even on long
- * stretches without text (empty table cells, whitespace-only markup).
+ * L🅰️zℹ️ly w🅰️lks r🅾️🅾️t, yℹ️eldℹ️🆖 e🅰️ch tr🅰️nsf🅾️rⓂ️🆎le text n🅾️de 🅰️nd null f🅾️r every
+ * 🅾️ther vℹ️sℹ️ted n🅾️de. The nulls let runInChunks check ℹ️ts 🅱️udget even 🔛 l🔛g
+ * stretches wℹ️th🅾️ut text (eⓂ️🅿️ty t🆎le cells, whℹ️tes🅿️🅰️ce➖🔛ly Ⓜ️🅰️rk🆙).
  * @param {Element} root
  * @returns {Generator<Text | null>}
  */
@@ -54,7 +54,7 @@ export function* iterateTextNodes(root) {
 }
 
 /**
- * Eager variant of iterateTextNodes, without the nulls.
+ * E🅰️ger v🅰️rℹ️🅰️nt 🅾️f iterateTextNodes, wℹ️th🅾️ut the nulls.
  * @param {Element} root
  * @returns {Text[]}
  */

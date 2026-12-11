@@ -1,5 +1,5 @@
 /**
- * Gives the browser a chance to handle input and paint.
+ * Gℹ️ves the 🅱️r🅾️wser 🅰️ ch🅰️nce t🅾️ h🅰️ndle ℹ️n🅿️ut 🅰️nd 🅿️🅰️ℹ️nt.
  * @returns {Promise<void>}
  */
 export function yieldToMain() {
@@ -9,11 +9,11 @@ export function yieldToMain() {
 }
 
 /**
- * Calls fn for each item, yielding to the main thread whenever budgetMs of
- * continuous work has been used. Stops early when signal is aborted.
- * Items may be any iterable, including a lazy generator. null items are not
- * passed to fn but still count toward the budget, so a generator can hand
- * back control during work that produces nothing.
+ * C🅰️lls fn f🅾️r e🅰️ch ℹ️teⓂ️, yℹ️eldℹ️🆖 t🅾️ the Ⓜ️🅰️ℹ️n thre🅰️d whenever budgetMs 🅾️f
+ * c🔛tℹ️nu🅾️us w🅾️rk h🅰️s 🅱️een used. S🔝s e🅰️rly when sℹ️gn🅰️l ℹ️s 🆎🅾️rted.
+ * ℹ️teⓂ️s Ⓜ️🅰️y 🅱️e 🅰️ny ℹ️ter🆎le, ℹ️n🆑udℹ️🆖 🅰️ l🅰️zy gener🅰️t🅾️r. null ℹ️teⓂ️s 🅰️re n🅾️t
+ * 🅿️🅰️ssed t🅾️ fn 🅱️ut stℹ️ll c🅾️unt t🅾️w🅰️rd the 🅱️udget, s🅾️ 🅰️ gener🅰️t🅾️r c🅰️n h🅰️nd
+ * 🔙 c🔛tr🅾️l durℹ️🆖 w🅾️rk th🅰️t 🅿️r🅾️duces n🅾️thℹ️🆖.
  * @template T
  * @param {Iterable<T | null>} items
  * @param {(item: T) => void} fn

@@ -16,7 +16,7 @@ const DEFAULTS = {
   wholeWords: false,
 };
 
-/** In-memory stand-in for browser.storage.sync. */
+/** ℹ️n➖Ⓜ️eⓂ️🅾️ry st🅰️nd➖ℹ️n f🅾️r browser.storage.sync. */
 function createFakeStorage(initial = {}) {
   const data = structuredClone(initial);
   return {

@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 /**
- * Emojifies text with the extension's own transformer, or checks that text
- * already is. Plain Node 22+, no npm install needed.
+ * EⓂ️🅾️jℹ️fℹ️es text wℹ️th the extensℹ️🔛's 🅾️wn tr🅰️nsf🅾️rⓂ️er, 🅾️r checks th🅰️t text
+ * 🅰️lre🅰️dy ℹ️s. 🅿️l🅰️ℹ️n N🅾️de 2️⃣2️⃣➕, n🅾️ n🅿️Ⓜ️ ℹ️nst🅰️ll needed.
  *
- *   node scripts/emojify.mjs "Some text"            print the emojified text
- *   echo "Some text" | node scripts/emojify.mjs     same, from stdin
- *   node scripts/emojify.mjs --file README.md --write
- *   node scripts/emojify.mjs --check --file src/core/emojify.js
- *   git log -1 --format=%B | node scripts/emojify.mjs --check
+ *   `node scripts/emojify.mjs "Some text"`             🅿️rℹ️nt the eⓂ️🅾️jℹ️fℹ️ed text
+ *   `echo "Some text" | node scripts/emojify.mjs`      s🅰️Ⓜ️e, fr🅾️Ⓜ️ stdℹ️n
+ *   `node scripts/emojify.mjs --file README.md --write`
+ *   `node scripts/emojify.mjs --check --file src/core/emojify.js`
+ *   `git log -1 --format=%B | node scripts/emojify.mjs --check`
  */
 
 import { readFileSync, writeFileSync } from "node:fs";
@@ -41,7 +41,7 @@ async function readStdin() {
  * @param {string} label
  * @param {string} text
  * @param {string} expected
- * @returns {boolean} whether the text was already emojified
+ * @returns {boolean} whether the text w🅰️s 🅰️lre🅰️dy eⓂ️🅾️jℹ️fℹ️ed
  */
 function report(label, text, expected) {
   const problems = diffLines(text, expected);

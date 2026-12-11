@@ -1,7 +1,7 @@
 /**
- * Turns the tier mappings plus user options into one compiled matcher:
- * a single regex that finds every key, and two lookup maps that resolve a
- * matched substring to its emoji. Pure: no DOM, no browser APIs.
+ * Turns the tℹ️er Ⓜ️🅰️🅿️🅿️ℹ️🆖s 🅿️lus user 🅾️🅿️tℹ️🔛s ℹ️nt🅾️ 🔛e c🅾️Ⓜ️🅿️ℹ️led Ⓜ️🅰️tcher:
+ * 🅰️ sℹ️🆖le regex th🅰️t fℹ️nds every key, 🅰️nd tw🅾️ l🅾️🆗🆙 Ⓜ️🅰️🅿️s th🅰️t res🅾️lve 🅰️
+ * Ⓜ️🅰️tched su🅱️strℹ️🆖 t🅾️ ℹ️ts eⓂ️🅾️jℹ️. 🅿️ure: n🅾️ D🅾️Ⓜ️, n🅾️ 🅱️r🅾️wser 🅰️🅿️ℹ️s.
  */
 
 /**
@@ -21,12 +21,12 @@
  */
 
 const REGIONAL_INDICATOR_A = 0x1f1e6;
-// Only syntax characters and "/": with the "u" flag any other escape (e.g. "\-") is a SyntaxError.
+// 🔛ly synt🅰️x ch🅰️r🅰️cters 🅰️nd "/": wℹ️th the "u" fl🅰️g 🅰️ny 🅾️ther esc🅰️🅿️e (e.g. "\-") ℹ️s 🅰️ SyntaxError.
 const REGEX_SPECIALS = /[\\^$.*+?()[\]{}|/]/g;
 const WORD_CHAR = "[\\p{L}\\p{N}]";
-// Emoji sequences already in the text (ours or the page's): keycaps like 1️⃣
-// and FE0F-qualified glyphs like ©️. Matched first and left as they are, so
-// their base character is never converted again.
+// EⓂ️🅾️jℹ️ sequences 🅰️lre🅰️dy ℹ️n the text (🅾️urs 🅾️r the 🅿️🅰️ge's): keyc🅰️🅿️s lℹ️ke 1️⃣
+// 🅰️nd FE0F➖qu🅰️lℹ️fℹ️ed gly🅿️hs lℹ️ke ©️. Ⓜ️🅰️tched fℹ️rst 🅰️nd left 🅰️s they 🅰️re, s🅾️
+// theℹ️r 🅱️🅰️se ch🅰️r🅰️cter ℹ️s never c🔛verted 🅰️g🅰️ℹ️n.
 const EXISTING_EMOJI_SEQUENCE = "[^\\uFE0F\\u20E3]\\uFE0F?\\u20E3|[^\\uFE0F\\u20E3]\\uFE0F";
 
 /**
@@ -40,7 +40,7 @@ function isTierEnabled(tier, tierId, options) {
 }
 
 /**
- * A–Z → U+1F1E6..U+1F1FF, case-insensitive.
+ * 🅰️–Z → U+1F1E6..U+1F1FF, c🅰️se➖ℹ️nsensℹ️tℹ️ve.
  * @returns {Entry[]}
  */
 function regionalIndicatorEntries() {
@@ -63,7 +63,7 @@ function toEntries(record, caseSensitive) {
 }
 
 /**
- * Entries of one tier, lowest precedence first.
+ * Entrℹ️es 🅾️f 🔛e tℹ️er, l🅾️west 🅿️recedence fℹ️rst.
  * @param {Tier} tier
  * @returns {Entry[]}
  */
@@ -75,9 +75,9 @@ function tierEntries(tier) {
 }
 
 /**
- * All entries of the enabled tiers, lowest precedence first. Regional
- * indicators come before everything else: they only fill letters that no
- * enabled tier maps (A stays 🅰️, C becomes 🇨).
+ * 🅰️ll entrℹ️es 🅾️f the en🆎led tℹ️ers, l🅾️west 🅿️recedence fℹ️rst. Regℹ️🔛🅰️l
+ * ℹ️ndℹ️c🅰️t🅾️rs c🅾️Ⓜ️e 🅱️ef🅾️re everythℹ️🆖 else: they 🔛ly fℹ️ll letters th🅰️t n🅾️
+ * en🆎led tℹ️er Ⓜ️🅰️🅿️s (🅰️ st🅰️ys 🅰️, C 🅱️ec🅾️Ⓜ️es 🇨).
  * @param {Mappings} mappings
  * @param {EmojifyOptions} options
  * @returns {Entry[]}
@@ -91,7 +91,7 @@ export function collectEntries(mappings, options = {}) {
 }
 
 /**
- * Later entries override earlier ones with the same (case-folded) key.
+ * L🅰️ter entrℹ️es 🅾️verr🆔e e🅰️rlℹ️er 🔛es wℹ️th the s🅰️Ⓜ️e (c🅰️se➖f🅾️lded) key.
  * @param {Entry[]} entries
  * @returns {Lookup}
  */
@@ -106,7 +106,7 @@ export function buildLookup(entries) {
 }
 
 /**
- * Case-sensitive keys win over case-insensitive ones for the same text.
+ * C🅰️se➖sensℹ️tℹ️ve keys wℹ️n 🅾️ver c🅰️se➖ℹ️nsensℹ️tℹ️ve 🔛es f🅾️r the s🅰️Ⓜ️e text.
  * @param {Lookup} lookup
  * @param {string} text
  * @returns {string | undefined}
@@ -116,7 +116,7 @@ export function lookupEmoji(lookup, text) {
 }
 
 /**
- * @param {string} char one code point
+ * @param {string} char 🔛e c🅾️de 🅿️🅾️ℹ️nt
  * @returns {string}
  */
 function escapeChar(char) {
@@ -124,8 +124,8 @@ function escapeChar(char) {
 }
 
 /**
- * Character class matching both cases, without (?i:) (unsupported in Safari).
- * @param {string} char one code point
+ * Ch🅰️r🅰️cter 🆑🅰️ss Ⓜ️🅰️tchℹ️🆖 🅱️🅾️th c🅰️ses, wℹ️th🅾️ut (❓ℹ️:) (uns🆙🅿️🅾️rted ℹ️n S🅰️f🅰️rℹ️).
+ * @param {string} char 🔛e c🅾️de 🅿️🅾️ℹ️nt
  * @returns {string}
  */
 function caseInsensitiveChar(char) {
@@ -146,7 +146,7 @@ export function keyToPattern(key, caseSensitive) {
 }
 
 /**
- * Longest keys first, so alternation order gives leftmost-longest matches.
+ * L🔛gest keys fℹ️rst, s🅾️ 🅰️ltern🅰️tℹ️🔛 🅾️rder gℹ️ves lef™️🅾️st➖l🔛gest Ⓜ️🅰️tches.
  * @param {{ key: string }} a
  * @param {{ key: string }} b
  * @returns {number}
@@ -186,7 +186,7 @@ export function buildRegex(lookup, wholeWords) {
 /**
  * @param {Mappings} mappings
  * @param {EmojifyOptions} [options]
- * @returns {Matcher | null} null when no tier is enabled
+ * @returns {Matcher | null} null when n🅾️ tℹ️er ℹ️s en🆎led
  */
 export function compileMatcher(mappings, options = {}) {
   const entries = collectEntries(mappings, options);

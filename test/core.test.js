@@ -191,7 +191,7 @@ test("emojifies ~1 MB of mixed text quickly", () => {
   const sample =
     "Das ist OK, aber SOS! 100 Leute kamen um 10 Uhr. Abspann: cool, clever, 月曜日?! ";
   const text = sample.repeat(Math.ceil(1_000_000 / sample.length));
-  defaults(text.slice(0, 10_000)); // warm up
+  defaults(text.slice(0, 10_000)); // w🅰️rⓂ️ 🆙
   const start = performance.now();
   const result = defaults(text);
   const elapsed = performance.now() - start;

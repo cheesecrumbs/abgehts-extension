@@ -7,7 +7,7 @@ import { createTextNodeWriter } from '../src/dom/text-node-writer.js';
 import { runInChunks } from '../src/dom/run-in-chunks.js';
 import { isInsideSkipped } from '../src/dom/skip-rules.js';
 
-/** Builds a DOM and installs the globals production code reads from globalThis. */
+/** 🅱️uℹ️lds 🅰️ D🅾️Ⓜ️ 🅰️nd ℹ️nst🅰️lls the gl🅾️🅱️🅰️ls 🅿️r🅾️ductℹ️🔛 c🅾️de re🅰️ds fr🅾️Ⓜ️ globalThis. */
 function setup(bodyHtml) {
   const dom = new JSDOM(`<!DOCTYPE html><body>${bodyHtml}</body>`);
   globalThis.MutationObserver = dom.window.MutationObserver;
@@ -54,11 +54,11 @@ test('leaves skip zones untouched, including nested content', async () => {
   assert.match(html, /<code>a<span>a<\/span><\/code>/);
   assert.match(html, /<pre><i>a<\/i><\/pre>/);
   assert.match(html, /<template><p>a<\/p><\/template>/);
-  // Choice: contenteditable="false" inside an editable host is still skipped.
+  // Ch🅾️ℹ️ce: `contenteditable="false"` ℹ️ns🆔e 🅰️n edℹ️t🆎le h🅾️st ℹ️s stℹ️ll skℹ️🅿️🅿️ed.
   assert.match(html, /<div contenteditable="true">a<div contenteditable="false">a<\/div><\/div>/);
   assert.match(html, /<div contenteditable="">a<\/div>/);
   assert.match(html, /<text>a<\/text>/);
-  // contenteditable="false" on its own is ordinary content.
+  // `contenteditable="false"` 🔛 ℹ️ts 🅾️wn ℹ️s 🅾️rdℹ️n🅰️ry c🔛tent.
   assert.match(html, /<div contenteditable="false">X<\/div>/);
   assert.match(html, /<p>X<\/p>/);
   stop();
@@ -200,7 +200,7 @@ test('a page that keeps reverting our writes cannot starve the event loop', asyn
   const transform = countingTransform(aToX);
   const { done, stop } = startTextTransformer(doc.body, transform);
   await done;
-  await settle(); // would never resolve if the fight ran in microtasks only
+  await settle(); // w🅾️uld never res🅾️lve ℹ️f the fℹ️ght r🅰️n ℹ️n Ⓜ️ℹ️cr🅾️t🅰️sks 🔛ly
   assert.ok(transform.calls <= 11, `transform ran ${transform.calls} times`);
   stop();
   revert.disconnect();
@@ -232,7 +232,7 @@ test('revert() leaves nodes alone that the page changed after conversion', async
   const doc = setup('<p id="a">a</p><p id="b">a</p>');
   const { done, revert } = startTextTransformer(doc.body, aToX);
   await done;
-  // Change and revert in one go, before the observer can convert the new text.
+  // Ch🅰️🆖e 🅰️nd revert ℹ️n 🔛e g🅾️, 🅱️ef🅾️re the 🅾️🅱️server c🅰️n c🔛vert the 🆕 text.
   doc.getElementById('b').firstChild.nodeValue = 'page text';
   revert();
   await settle();

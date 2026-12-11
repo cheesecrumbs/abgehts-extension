@@ -11,7 +11,7 @@ const allEntries = tiers.flatMap(([, tier]) => [
   ...Object.entries(tier.caseSensitiveEntries ?? {})
 ]);
 
-// Glyphs that render as plain text unless followed by U+FE0F (issue #1, rule 4)
+// Gly🅿️hs th🅰️t r🔚er 🅰️s 🅿️l🅰️ℹ️n text unless f🅾️ll🅾️wed 🅱️y U+FE0F (ℹ️ssue #️⃣1️⃣, rule 4️⃣)
 const NEEDS_VARIATION_SELECTOR = new Set(
   [0x2139, 0x24c2, 0xa9, 0xae, 0x2122, 0x203c, 0x2049, 0x1f170, 0x1f171, 0x1f17e,
    0x1f17f, 0x1f202, 0x1f237, 0x3297, 0x3299, 0x3030, 0x2716]

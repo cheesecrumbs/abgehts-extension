@@ -1,6 +1,6 @@
 /**
- * Extension settings: defaults, validation and persistence.
- * Pure and dependency-injected so it can be tested in node.
+ * Extensℹ️🔛 settℹ️🆖s: def🅰️ults, v🅰️l🆔🅰️tℹ️🔛 🅰️nd 🅿️ersℹ️stence.
+ * 🅿️ure 🅰️nd de🅿️🔚ency➖ℹ️njected s🅾️ ℹ️t c🅰️n 🅱️e tested ℹ️n n🅾️de.
  */
 
 /**
@@ -10,13 +10,13 @@
  * @typedef {{ get(key: string): Promise<Record<string, unknown>>, set(items: Record<string, unknown>): Promise<void> }} StorageArea
  */
 
-/** Display order of tiers. JSON key order is not relied upon. */
+/** Dℹ️s🅿️l🅰️y 🅾️rder 🅾️f tℹ️ers. JS🔛 key 🅾️rder ℹ️s n🅾️t relℹ️ed 🆙🔛. */
 export const TIER_ORDER = Object.freeze(["letters", "sequences", "digits", "punctuation", "cjk", "chaos"]);
 
 const STORAGE_KEY = "settings";
 
 /**
- * Tier ids present in the mappings, in display order.
+ * Tℹ️er 🆔s 🅿️resent ℹ️n the Ⓜ️🅰️🅿️🅿️ℹ️🆖s, ℹ️n dℹ️s🅿️l🅰️y 🅾️rder.
  * @param {Mappings} mappings
  * @returns {string[]}
  */
@@ -46,7 +46,7 @@ function isObject(value) {
 }
 
 /**
- * Overlay boolean flags from `stored` onto `defaults`, keeping only known keys.
+ * 🅾️verl🅰️y 🅱️🅾️🅾️le🅰️n fl🅰️gs fr🅾️Ⓜ️ `stored` 🔛t🅾️ `defaults`, kee🅿️ℹ️🆖 🔛ly kn🅾️wn keys.
  * @param {TierFlags} defaults
  * @param {unknown} stored
  * @returns {TierFlags}
@@ -61,7 +61,7 @@ function mergeTiers(defaults, stored) {
 }
 
 /**
- * Defaults overlaid with valid, known values from stored settings.
+ * Def🅰️ults 🅾️verl🅰️🆔 wℹ️th v🅰️l🆔, kn🅾️wn v🅰️lues fr🅾️Ⓜ️ st🅾️red settℹ️🆖s.
  * @param {unknown} stored
  * @param {Settings} defaults
  * @returns {Settings}

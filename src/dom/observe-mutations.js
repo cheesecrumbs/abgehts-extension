@@ -6,8 +6,8 @@ const ELEMENT_NODE = 1;
 const TEXT_NODE = 3;
 
 /**
- * Yields the text nodes to write for one pending node (Text or Element), and
- * null for visited nodes with nothing to write (see iterateTextNodes).
+ * Yℹ️elds the text n🅾️des t🅾️ wrℹ️te f🅾️r 🔛e 🅿️🔚ℹ️🆖 n🅾️de (Text 🅾️r EleⓂ️ent), 🅰️nd
+ * null f🅾️r vℹ️sℹ️ted n🅾️des wℹ️th n🅾️thℹ️🆖 t🅾️ wrℹ️te (see iterateTextNodes).
  * @param {Node} node
  * @returns {Iterable<Text | null>}
  */
@@ -22,8 +22,8 @@ function* textNodesOf(node) {
 }
 
 /**
- * Expands pending nodes into unique text nodes (an element and its child may
- * both have been added); duplicates become null.
+ * Ex🅿️🅰️nds 🅿️🔚ℹ️🆖 n🅾️des ℹ️nt🅾️ unℹ️que text n🅾️des (🅰️n eleⓂ️ent 🅰️nd ℹ️ts chℹ️ld Ⓜ️🅰️y
+ * 🅱️🅾️th h🅰️ve 🅱️een 🅰️dded); d🆙lℹ️c🅰️tes 🅱️ec🅾️Ⓜ️e null.
  * @param {Iterable<Node>} nodes
  * @returns {Generator<Text | null>}
  */
@@ -39,7 +39,7 @@ function* uniqueTextNodes(nodes) {
 }
 
 /**
- * Adds the nodes a batch of mutation records touched to pending. O(records).
+ * 🅰️dds the n🅾️des 🅰️ 🅱️🅰️tch 🅾️f Ⓜ️ut🅰️tℹ️🔛 rec🅾️rds t🅾️uched t🅾️ 🅿️🔚ℹ️🆖. O(records).
  * @param {MutationRecord[]} records
  * @param {Set<Node>} pending
  */
@@ -51,8 +51,8 @@ function collectRecords(records, pending) {
 }
 
 /**
- * Watches root for added/changed text and passes it to write, batched into
- * one chunked flush at a time. Disconnects when signal aborts.
+ * W🅰️tches r🅾️🅾️t f🅾️r added/changed text 🅰️nd 🅿️🅰️sses ℹ️t t🅾️ wrℹ️te, 🅱️🅰️tched ℹ️nt🅾️
+ * 🔛e chunked flush 🅰️t 🅰️ tℹ️Ⓜ️e. Dℹ️sc🔛nects when sℹ️gn🅰️l 🆎🅾️rts.
  * @param {Element} root
  * @param {(node: Text) => void} write
  * @param {{ budgetMs?: number, signal: AbortSignal }} options
@@ -62,10 +62,10 @@ export function observeMutations(root, write, { budgetMs, signal }) {
   let pending = new Set();
   let flushing = false;
 
-  // The first batch runs as a microtask, before the next paint, so new text
-  // never flashes unconverted. Later batches (often caused by the page reacting
-  // to our writes) wait for a task, so a write war with the page can't starve
-  // input and rendering.
+  // The fℹ️rst 🅱️🅰️tch runs 🅰️s 🅰️ Ⓜ️ℹ️cr🅾️t🅰️sk, 🅱️ef🅾️re the next 🅿️🅰️ℹ️nt, s🅾️ 🆕 text
+  // never fl🅰️shes unc🔛verted. L🅰️ter 🅱️🅰️tches (🅾️ften c🅰️used 🅱️y the 🅿️🅰️ge re🅰️ctℹ️🆖
+  // t🅾️ 🅾️ur wrℹ️tes) w🅰️ℹ️t f🅾️r 🅰️ t🅰️sk, s🅾️ 🅰️ wrℹ️te w🅰️r wℹ️th the 🅿️🅰️ge c🅰️n't st🅰️rve
+  // ℹ️n🅿️ut 🅰️nd r🔚erℹ️🆖.
   async function flush() {
     for (let first = true; pending.size > 0 && !signal.aborted; first = false) {
       if (!first) await yieldToMain();

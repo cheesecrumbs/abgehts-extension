@@ -1,6 +1,6 @@
 /**
- * Public entry point of the emoji core. Pure string logic that runs in
- * node and in any browser (Firefox, Chrome, Safari).
+ * 🅿️u🅱️lℹ️c entry 🅿️🅾️ℹ️nt 🅾️f the eⓂ️🅾️jℹ️ c🅾️re. 🅿️ure strℹ️🆖 l🅾️gℹ️c th🅰️t runs ℹ️n
+ * n🅾️de 🅰️nd ℹ️n 🅰️ny 🅱️r🅾️wser (Fℹ️ref🅾️x, Chr🅾️Ⓜ️e, S🅰️f🅰️rℹ️).
  */
 
 import { compileMatcher } from "./compile-matcher.js";
@@ -16,7 +16,7 @@ import { emojify } from "./emojify.js";
 const identity = (text) => text;
 
 /**
- * Compiles the mappings once and returns a fast text → text function.
+ * C🅾️Ⓜ️🅿️ℹ️les the Ⓜ️🅰️🅿️🅿️ℹ️🆖s 🔛ce 🅰️nd returns 🅰️ f🅰️st text → text functℹ️🔛.
  * @param {Mappings} mappings
  * @param {EmojifyOptions} [options]
  * @returns {(text: string) => string}

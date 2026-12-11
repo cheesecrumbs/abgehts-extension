@@ -34,7 +34,7 @@ async function bundleScripts() {
 async function copyStaticFiles() {
   await Promise.all(
     STATIC_FILES.map(async (file) => {
-      // Create the target folder first (e.g. dist/icons/).
+      // Cre🅰️te the t🅰️rget f🅾️lder fℹ️rst (e.g. dist/icons/).
       await mkdir(dirname(`${OUT}/${file}`), { recursive: true });
       await cp(`${SRC}/${file}`, `${OUT}/${file}`, { force: true });
     })

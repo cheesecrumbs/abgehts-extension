@@ -1,6 +1,6 @@
 /**
- * Applies a compiled matcher to a string in a single pass, so emitted
- * emojis are never matched again. Pure: no DOM, no browser APIs.
+ * 🅰️🅿️🅿️lℹ️es 🅰️ c🅾️Ⓜ️🅿️ℹ️led Ⓜ️🅰️tcher t🅾️ 🅰️ strℹ️🆖 ℹ️n 🅰️ sℹ️🆖le 🅿️🅰️ss, s🅾️ eⓂ️ℹ️tted
+ * eⓂ️🅾️jℹ️s 🅰️re never Ⓜ️🅰️tched 🅰️g🅰️ℹ️n. 🅿️ure: n🅾️ D🅾️Ⓜ️, n🅾️ 🅱️r🅾️wser 🅰️🅿️ℹ️s.
  */
 
 import { lookupEmoji } from "./compile-matcher.js";
@@ -25,8 +25,8 @@ function isRegionalIndicator(emoji) {
 }
 
 /**
- * Replacer that separates adjacent regional indicators with ZWNJ so two
- * letters never fuse into a flag. Holds per-call state; make one per string.
+ * Re🅿️l🅰️cer th🅰️t se🅿️🅰️r🅰️tes 🅰️dj🅰️cent regℹ️🔛🅰️l ℹ️ndℹ️c🅰️t🅾️rs wℹ️th ZWNJ s🅾️ tw🅾️
+ * letters never fuse ℹ️nt🅾️ 🅰️ fl🅰️g. H🅾️lds 🅿️er➖c🅰️ll st🅰️te; Ⓜ️🅰️ke 🔛e 🅿️er strℹ️🆖.
  * @param {Matcher} matcher
  * @returns {(match: string, offset: number) => string}
  */
@@ -46,7 +46,7 @@ function createReplacer(matcher) {
 /**
  * @param {string} text
  * @param {Matcher} matcher
- * @returns {string} the input itself when nothing matches
+ * @returns {string} the ℹ️n🅿️ut ℹ️tself when n🅾️thℹ️🆖 Ⓜ️🅰️tches
  */
 export function emojify(text, matcher) {
   if (text === "") return text;

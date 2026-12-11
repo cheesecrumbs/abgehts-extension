@@ -1,7 +1,7 @@
 /**
- * Emojifies repository text (prose, Markdown, code comments) with the same
- * core and default settings as the extension. Dependency-free: runs on plain
- * Node 22+ right after checkout, no npm install needed.
+ * EⓂ️🅾️jℹ️fℹ️es re🅿️🅾️sℹ️t🅾️ry text (🅿️r🅾️se, Ⓜ️🅰️rkd🅾️wn, c🅾️de c🅾️Ⓜ️Ⓜ️ents) wℹ️th the s🅰️Ⓜ️e
+ * c🅾️re 🅰️nd def🅰️ult settℹ️🆖s 🅰️s the extensℹ️🔛. De🅿️🔚ency➖🆓: runs 🔛 🅿️l🅰️ℹ️n
+ * N🅾️de 2️⃣2️⃣➕ rℹ️ght 🅰️fter check🅾️ut, n🅾️ n🅿️Ⓜ️ ℹ️nst🅰️ll needed.
  */
 
 import { readFileSync } from "node:fs";
@@ -14,7 +14,7 @@ import { defaultSettings } from "../../src/extension/settings.js";
 const MAPPINGS_URL = new URL("../../src/core/mappings.json", import.meta.url);
 
 /**
- * The extension's emojifier with its default settings.
+ * The extensℹ️🔛's eⓂ️🅾️jℹ️fℹ️er wℹ️th ℹ️ts def🅰️ult settℹ️🆖s.
  * @returns {Transform}
  */
 export function loadEmojifier() {
@@ -23,9 +23,9 @@ export function loadEmojifier() {
 }
 
 /**
- * Applies transform to the text between matches of protect; matches stay as they are.
+ * 🅰️🅿️🅿️lℹ️es tr🅰️nsf🅾️rⓂ️ t🅾️ the text 🅱️etween Ⓜ️🅰️tches 🅾️f 🅿️r🅾️tect; Ⓜ️🅰️tches st🅰️y 🅰️s they 🅰️re.
  * @param {string} text
- * @param {RegExp} protect global regex
+ * @param {RegExp} protect gl🅾️🅱️🅰️l regex
  * @param {Transform} transform
  * @returns {string}
  */
@@ -40,8 +40,8 @@ function transformOutside(text, protect, transform) {
   return out + transform(text.slice(last));
 }
 
-// Spans inside prose that are code, not words: inline code, URLs, paths,
-// file names, identifiers (camelCase, snake_case, dotted, calls) and flags.
+// S🅿️🅰️ns ℹ️ns🆔e 🅿️r🅾️se th🅰️t 🅰️re c🅾️de, n🅾️t w🅾️rds: ℹ️nlℹ️ne c🅾️de, URLs, 🅿️🅰️ths,
+// fℹ️le n🅰️Ⓜ️es, 🆔entℹ️fℹ️ers (camelCase, snake_case, d🅾️tted, c🅰️lls) 🅰️nd fl🅰️gs.
 const CODE_LIKE = [
   "`[^`\\n]*`",
   "\\bU\\+[0-9A-Fa-f]{4,6}\\b",
@@ -56,7 +56,7 @@ const CODE_LIKE = [
   "\\$\\{[^}\\n]*\\}",
 ];
 
-// Markdown syntax: HTML tags, link targets, image marks, emphasis, table pipes.
+// Ⓜ️🅰️rkd🅾️wn synt🅰️x: H™️L t🅰️gs, lℹ️nk t🅰️rgets, ℹ️Ⓜ️🅰️ge Ⓜ️🅰️rks, eⓂ️🅿️h🅰️sℹ️s, t🆎le 🅿️ℹ️🅿️es.
 const MARKDOWN_SYNTAX = ["<\\/?[a-zA-Z][^>\\n]*>", "\\]\\([^)\\n]*\\)", "!\\[", "\\*+", "\\|"];
 
 const MARKDOWN_PROTECT = new RegExp([...CODE_LIKE, ...MARKDOWN_SYNTAX].join("|"), "g");
@@ -88,7 +88,7 @@ export function emojifyMarkdown(text, transform) {
 }
 
 /**
- * Regex source for a {…} group nested up to depth levels.
+ * Regex s🅾️urce f🅾️r 🅰️ {…} gr🅾️🆙 nested 🆙 t🅾️ de🅿️th levels.
  * @param {number} depth
  * @returns {string}
  */
@@ -99,8 +99,8 @@ function balancedBraces(depth) {
 }
 const BRACES = balancedBraces(5);
 
-// Comment syntax kept as is: "*" line decoration, list markers, JSDoc tags with their
-// {types} and parameter names, and quoted examples.
+// C🅾️Ⓜ️Ⓜ️ent synt🅰️x ke🅿️t 🅰️s ℹ️s: "*" lℹ️ne dec🅾️r🅰️tℹ️🔛, lℹ️st Ⓜ️🅰️rkers, JSD🅾️c t🅰️gs wℹ️th theℹ️r
+// {types} 🅰️nd 🅿️🅰️r🅰️Ⓜ️eter n🅰️Ⓜ️es, 🅰️nd qu🅾️ted ex🅰️Ⓜ️🅿️les.
 const COMMENT_SYNTAX = [
   "^(?:\\s*\\*+)?\\s*(?:[-+]|\\d+[.)])(?=\\s)",
   "^\\s*\\*+",
@@ -114,7 +114,7 @@ const COMMENT_PROTECT = new RegExp([...COMMENT_SYNTAX, ...CODE_LIKE].join("|"), 
 const TOOL_DIRECTIVE = /^\s*(?:eslint|@ts-|global\s|jshint|prettier|#\s*source|istanbul|c8|webpackChunkName)/;
 
 /**
- * Emojifies the text of one comment, without its delimiters.
+ * EⓂ️🅾️jℹ️fℹ️es the text 🅾️f 🔛e c🅾️Ⓜ️Ⓜ️ent, wℹ️th🅾️ut ℹ️ts delℹ️Ⓜ️ℹ️ters.
  * @param {string} body
  * @param {Transform} transform
  * @returns {string}
@@ -125,7 +125,7 @@ function emojifyCommentBody(body, transform) {
 }
 
 /**
- * Character before index that is not whitespace, or "" at the start.
+ * Ch🅰️r🅰️cter 🅱️ef🅾️re ℹ️ndex th🅰️t ℹ️s n🅾️t whℹ️tes🅿️🅰️ce, 🅾️r "" 🅰️t the st🅰️rt.
  * @param {string} source
  * @param {number} index
  * @returns {{ char: string, word: string }}
@@ -143,7 +143,7 @@ const REGEX_AFTER_CHAR = new Set(["", "(", ",", "=", ":", "[", "!", "&", "|", "?
 const REGEX_AFTER_WORD = new Set(["return", "typeof", "case", "do", "else", "in", "of", "new", "delete", "void", "throw", "yield", "await"]);
 
 /**
- * Whether a "/" at index starts a regex literal rather than a division.
+ * Whether 🅰️ "/" 🅰️t ℹ️ndex st🅰️rts 🅰️ regex lℹ️ter🅰️l r🅰️ther th🅰️n 🅰️ dℹ️vℹ️sℹ️🔛.
  * @param {string} source
  * @param {number} index
  * @returns {boolean}
@@ -154,7 +154,7 @@ function startsRegex(source, index) {
 }
 
 /**
- * Index just past a quoted string starting at index.
+ * ℹ️ndex just 🅿️🅰️st 🅰️ qu🅾️ted strℹ️🆖 st🅰️rtℹ️🆖 🅰️t ℹ️ndex.
  * @param {string} source
  * @param {number} index
  * @returns {number}
@@ -169,7 +169,7 @@ function skipString(source, index) {
 }
 
 /**
- * Index just past a regex literal starting at index.
+ * ℹ️ndex just 🅿️🅰️st 🅰️ regex lℹ️ter🅰️l st🅰️rtℹ️🆖 🅰️t ℹ️ndex.
  * @param {string} source
  * @param {number} index
  * @returns {number}
@@ -191,8 +191,8 @@ function skipRegex(source, index) {
 }
 
 /**
- * Emojifies the comments of JavaScript (or CSS) source; code, strings,
- * template literals and regex literals are left untouched.
+ * EⓂ️🅾️jℹ️fℹ️es the c🅾️Ⓜ️Ⓜ️ents 🅾️f JavaScript (🅾️r CSS) s🅾️urce; c🅾️de, strℹ️🆖s,
+ * teⓂ️🅿️l🅰️te lℹ️ter🅰️ls 🅰️nd regex lℹ️ter🅰️ls 🅰️re left unt🅾️uched.
  * @param {string} source
  * @param {Transform} transform
  * @param {{ lineComments?: boolean, strings?: boolean, regexes?: boolean }} [syntax]
@@ -202,7 +202,7 @@ export function emojifyComments(source, transform, syntax = {}) {
   const { lineComments = true, strings = true, regexes = true } = syntax;
   let out = "";
   let i = 0;
-  /** @type {number[]} brace depth of each open template literal's ${ */
+  /** @type {number[]} 🅱️r🅰️ce de🅿️th 🅾️f e🅰️ch 🅾️🅿️en teⓂ️🅿️l🅰️te lℹ️ter🅰️l's ${ */
   const templates = [];
   let braceDepth = 0;
 
@@ -277,7 +277,7 @@ export function emojifyText(text, mode, transform) {
 }
 
 /**
- * Mode for a file path, from its extension.
+ * Ⓜ️🅾️de f🅾️r 🅰️ fℹ️le 🅿️🅰️th, fr🅾️Ⓜ️ ℹ️ts extensℹ️🔛.
  * @param {string} path
  * @returns {Mode}
  */
@@ -289,7 +289,7 @@ export function modeForPath(path) {
 }
 
 /**
- * Lines of text that the transform would still change.
+ * Lℹ️nes 🅾️f text th🅰️t the tr🅰️nsf🅾️rⓂ️ w🅾️uld stℹ️ll ch🅰️🆖e.
  * @param {string} text
  * @param {string} expected emojifyText(text, …)
  * @returns {{ line: number, actual: string, expected: string }[]}

@@ -1,6 +1,6 @@
 /**
- * Options page: one checkbox per tier plus "whole words", autosaved on change.
- * Bundled by esbuild as an IIFE (loaded via a classic <script>).
+ * 🅾️🅿️tℹ️🔛s 🅿️🅰️ge: 🔛e check🅱️🅾️x 🅿️er tℹ️er 🅿️lus "whole words", 🅰️ut🅾️s🅰️ved 🔛 ch🅰️🆖e.
+ * 🅱️undled 🅱️y es🅱️uℹ️ld 🅰️s 🅰️n ℹ️ℹ️FE (l🅾️🅰️ded vℹ️🅰️ 🅰️ 🆑🅰️ssℹ️c <scrℹ️🅿️t>).
  */
 import mappings from "../../core/mappings.json";
 import { api } from "../browser-api.js";
@@ -46,7 +46,7 @@ function renderMatching(container, settings) {
 }
 
 /**
- * Read the current form state into a settings object.
+ * Re🅰️d the current f🅾️rⓂ️ st🅰️te ℹ️nt🅾️ 🅰️ settℹ️🆖s 🅾️🅱️ject.
  * @param {HTMLFormElement} form
  * @returns {Settings}
  */

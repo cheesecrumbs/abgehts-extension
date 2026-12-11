@@ -6,15 +6,15 @@ import { createTextNodeWriter } from './text-node-writer.js';
 export { SKIP_SELECTOR } from './skip-rules.js';
 
 /**
- * Applies transform to every eligible text node under root, then keeps doing
- * so for text added or changed later. Work is chunked so it never blocks the
- * main thread for more than about chunkBudgetMs at a time.
+ * 🅰️🅿️🅿️lℹ️es tr🅰️nsf🅾️rⓂ️ t🅾️ every elℹ️gℹ️🅱️le text n🅾️de under r🅾️🅾️t, then kee🅿️s d🅾️ℹ️🆖
+ * s🅾️ f🅾️r text 🅰️dded 🅾️r ch🅰️🆖ed l🅰️ter. W🅾️rk ℹ️s chunked s🅾️ ℹ️t never 🅱️l🅾️cks the
+ * Ⓜ️🅰️ℹ️n thre🅰️d f🅾️r Ⓜ️🅾️re th🅰️n 🆎🅾️ut chunkBudgetMs 🅰️t 🅰️ tℹ️Ⓜ️e.
  *
- * - stop() halts all further work and leaves converted text as it is.
- * - revert() stops the same way, then puts the original text back into every
- *   node we converted, except nodes the page has changed since.
- * @param {Element} root Usually document.body.
- * @param {(text: string) => string} transform Pure function; called only when text changed.
+ * - stop() h🅰️lts 🅰️ll further w🅾️rk 🅰️nd le🅰️ves c🔛verted text 🅰️s ℹ️t ℹ️s.
+ * - revert() s🔝s the s🅰️Ⓜ️e w🅰️y, then 🅿️uts the 🅾️rℹ️gℹ️n🅰️l text 🔙 ℹ️nt🅾️ every
+ *   n🅾️de we c🔛verted, exce🅿️t n🅾️des the 🅿️🅰️ge h🅰️s ch🅰️🆖ed sℹ️nce.
+ * @param {Element} root Usu🅰️lly document.body.
+ * @param {(text: string) => string} transform 🅿️ure functℹ️🔛; c🅰️lled 🔛ly when text ch🅰️🆖ed.
  * @param {{ chunkBudgetMs?: number }} [options]
  * @returns {{ done: Promise<void>, stop: () => void, revert: () => void }}
  */
@@ -24,13 +24,13 @@ export function startTextTransformer(root, transform, options = {}) {
   const { write, restore } = createTextNodeWriter(transform);
   const chunkOptions = { budgetMs: chunkBudgetMs, signal: controller.signal };
 
-  // Observe first so nothing added during the initial pass is missed.
+  // 🅾️🅱️serve fℹ️rst s🅾️ n🅾️thℹ️🆖 🅰️dded durℹ️🆖 the ℹ️nℹ️tℹ️🅰️l 🅿️🅰️ss ℹ️s Ⓜ️ℹ️ssed.
   observeMutations(root, write, chunkOptions);
   const done = runInChunks(iterateTextNodes(root), write, chunkOptions);
 
   const stop = () => controller.abort();
-  // Abort first: the observer disconnects and pending chunks stop, so our
-  // restoring writes are neither observed nor converted again.
+  // 🆎🅾️rt fℹ️rst: the 🅾️🅱️server dℹ️sc🔛nects 🅰️nd 🅿️🔚ℹ️🆖 chunks s🔝, s🅾️ 🅾️ur
+  // rest🅾️rℹ️🆖 wrℹ️tes 🅰️re neℹ️ther 🅾️🅱️served n🅾️r c🔛verted 🅰️g🅰️ℹ️n.
   const revert = () => {
     stop();
     restore();

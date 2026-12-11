@@ -1,12 +1,12 @@
 import { api } from "./browser-api.js";
 
-/** Toolbar icon and tooltip per state. The icon shows the current state. */
+/** T🅾️🅾️l🅱️🅰️r ℹ️c🔛 🅰️nd t🅾️🅾️ltℹ️🅿️ 🅿️er st🅰️te. The ℹ️c🔛 sh🅾️ws the current st🅰️te. */
 const STATES = {
   on: { path: "icons/ab-emoji.svg", title: "Restore original text" },
   off: { path: "icons/ab-plain.svg", title: "Emojify this page" }
 };
 
-/** Shows the given state on the toolbar button of one tab. */
+/** Sh🅾️ws the gℹ️ven st🅰️te 🔛 the t🅾️🅾️l🅱️🅰️r 🅱️utt🔛 🅾️f 🔛e t🆎. */
 async function showState(tabId, isOn) {
   const { path, title } = isOn ? STATES.on : STATES.off;
   await Promise.all([
@@ -16,9 +16,9 @@ async function showState(tabId, isOn) {
 }
 
 /**
- * Toggle emojifying in the tab whose toolbar button was clicked. Injecting
- * content.js again is harmless (its setup is idempotent) and makes sure the
- * toggle exists even after the page navigated.
+ * T🅾️ggle eⓂ️🅾️jℹ️fyℹ️🆖 ℹ️n the t🆎 wh🅾️se t🅾️🅾️l🅱️🅰️r 🅱️utt🔛 w🅰️s 🆑ℹ️cked. ℹ️njectℹ️🆖
+ * content.js 🅰️g🅰️ℹ️n ℹ️s h🅰️rⓂ️less (ℹ️ts set🆙 ℹ️s 🆔eⓂ️🅿️🅾️tent) 🅰️nd Ⓜ️🅰️kes sure the
+ * t🅾️ggle exℹ️sts even 🅰️fter the 🅿️🅰️ge n🅰️vℹ️g🅰️ted.
  */
 async function toggleTab(tab) {
   if (typeof tab?.id !== "number") return;
@@ -30,14 +30,14 @@ async function toggleTab(tab) {
     });
     await showState(tab.id, results?.[0]?.result === true);
   } catch (err) {
-    // E.g. about: pages and other tabs we may not script; keep the current state.
+    // E.g. 🆎🅾️ut: 🅿️🅰️ges 🅰️nd 🅾️ther t🆎s we Ⓜ️🅰️y n🅾️t scrℹ️🅿️t; kee🅿️ the current st🅰️te.
     console.error("abgehts: failed to toggle", err);
   }
 }
 
 /**
- * Whether emojifying is still on in a tab. A new document has no controller,
- * and one we may no longer script (activeTab ends on navigation) counts as off.
+ * Whether eⓂ️🅾️jℹ️fyℹ️🆖 ℹ️s stℹ️ll 🔛 ℹ️n 🅰️ t🆎. 🅰️ 🆕 d🅾️cuⓂ️ent h🅰️s n🅾️ c🔛tr🅾️ller,
+ * 🅰️nd 🔛e we Ⓜ️🅰️y n🅾️ l🔛ger scrℹ️🅿️t (activeTab 🔚s 🔛 n🅰️vℹ️g🅰️tℹ️🔛) c🅾️unts 🅰️s 🅾️ff.
  */
 async function isOn(tabId) {
   try {
@@ -52,9 +52,9 @@ async function isOn(tabId) {
 }
 
 /**
- * Loading a new page drops our script, so the tab shows as off. Same-document
- * navigations (hash changes, pushState) can report "loading" too, so ask the
- * page instead of assuming.
+ * L🅾️🅰️dℹ️🆖 🅰️ 🆕 🅿️🅰️ge dr🅾️🅿️s 🅾️ur scrℹ️🅿️t, s🅾️ the t🆎 sh🅾️ws 🅰️s 🅾️ff. S🅰️Ⓜ️e➖d🅾️cuⓂ️ent
+ * n🅰️vℹ️g🅰️tℹ️🔛s (h🅰️sh ch🅰️🆖es, pushState) c🅰️n re🅿️🅾️rt "loading" t🅾️🅾️, s🅾️ 🅰️sk the
+ * 🅿️🅰️ge ℹ️nste🅰️d 🅾️f 🅰️ssuⓂ️ℹ️🆖.
  */
 function syncOnNavigation(tabId, changeInfo) {
   if (changeInfo.status !== "loading") return;
