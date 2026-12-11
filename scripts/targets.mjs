@@ -5,7 +5,7 @@
  */
 export const TARGETS = Object.freeze({
   firefox: Object.freeze({
-    esbuildTarget: "firefox109",
+    esbuildTarget: "firefox140",
     overlay: "manifest.firefox.json",
     webExtTarget: "firefox-desktop"
   }),
