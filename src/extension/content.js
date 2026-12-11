@@ -4,19 +4,48 @@ import { startTextTransformer } from "../dom/index.js";
 import { api } from "./browser-api.js";
 import { createSettingsStore } from "./settings.js";
 
-// Survives repeated injections into the same tab (each click runs this file again).
-const RUNNING_KEY = "__abgehtsTransformer";
-
 /**
- * Emojify the page with the current settings. A repeat click restarts with
- * freshly loaded settings, so newly enabled tiers apply without a reload.
- * Emojifying is idempotent, so already converted text is left as it is.
+ * Per-tab on/off switch for the emojifier. The background script injects this
+ * file on every toolbar click and then calls globalThis.__abgehts.toggle(), so
+ * setup must be idempotent: the first injection defines the controller, later
+ * injections find it and leave it (and its running transformer) alone.
  */
-async function main() {
-  if (!document.body) return;
-  const settings = await createSettingsStore(api.storage.sync, mappings).load();
-  globalThis[RUNNING_KEY]?.stop();
-  globalThis[RUNNING_KEY] = startTextTransformer(document.body, createEmojifier(mappings, settings));
-}
+if (!globalThis.__abgehts) {
+  /** @type {{ revert: () => void } | null} */
+  let running = null;
+  // Toggles run one after another, so a quick second click waits for the
+  // first one's settings load instead of starting a second transformer.
+  /** @type {Promise<unknown>} */
+  let queue = Promise.resolve();
 
-main().catch((err) => console.error("abgehts: failed to start", err));
+  async function toggleNow() {
+    if (running) {
+      running.revert();
+      running = null;
+      return false;
+    }
+    if (!document.body) return false;
+    const settings = await createSettingsStore(api.storage.sync, mappings).load();
+    running = startTextTransformer(document.body, createEmojifier(mappings, settings));
+    return true;
+  }
+
+  globalThis.__abgehts = {
+    /**
+     * Turns emojifying on or off for this page.
+     * On: loads the settings fresh, so newly enabled tiers apply without a reload.
+     * Off: stops and restores the page's original text.
+     * @returns {Promise<boolean>} Whether emojifying is now on.
+     */
+    toggle() {
+      const result = queue.then(toggleNow);
+      queue = result.catch(() => {});
+      return result;
+    },
+
+    /** @returns {boolean} Whether emojifying is on for this page. */
+    isOn() {
+      return running !== null;
+    }
+  };
+}
