@@ -3,8 +3,12 @@
 A Firefox extension that swaps letters, digits, punctuation and CJK characters in page text
 for the emojis that already contain them: `OK` → 🆗, `SOS` → 🆘, `100` → 💯, `A` → 🅰️, `!!` → ‼️, `空` → 🈳.
 
-Nothing runs until you click the toolbar button on a tab. From then on, content added to that tab is
-converted too. Reload the page to undo.
+The toolbar button toggles conversion per tab, and its icon shows the current state:
+
+- 🆎 means the tab is emojified. Click it to restore the original text.
+- A plain `AB` means it is off. Click it to emojify the tab.
+
+While a tab is emojified, content added to it later is converted too. Reloading the page resets it to off.
 
 ## Development
 
@@ -17,7 +21,7 @@ npm run build   # bundles into dist/
 npm start       # builds, then opens Firefox with the extension and test/test-page.html loaded
 ```
 
-After `npm start`, click the 🆗 toolbar button on the test page. Expected output is shown in
+After `npm start`, click the `AB` toolbar button on the test page. Expected output is shown in
 `<code>` cells, which the extension deliberately leaves alone.
 
 ### Load in your everyday Firefox
@@ -27,7 +31,7 @@ After `npm start`, click the 🆗 toolbar button on the test page. Expected outp
 3. Select `dist/manifest.json`.
 
 Tier toggles (letters, sequences, digits, punctuation, CJK, chaos mode) and whole-word matching are in the
-extension's options (`about:addons` → abgehts → Options). Changes apply on the next click.
+extension's options (`about:addons` → abgehts → Options). Changes apply the next time you turn it on for a page.
 
 ## Layout
 
@@ -55,4 +59,4 @@ would cost more than the matching itself. So the extension keeps the DOM work sm
 ## Accessibility
 
 Screen readers read the emoji names ("negative squared latin capital letter A"). Because the extension only
-runs on tabs where you click it, you can leave it off wherever that matters.
+runs on tabs where you turn it on, you can leave it off wherever that matters.
