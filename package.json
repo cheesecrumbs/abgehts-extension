@@ -7,6 +7,7 @@
   "scripts": {
     "build": "node build.mjs",
     "test": "node --test",
+    "emojify": "node scripts/emojify.mjs",
     "start": "npm run build && web-ext run -s dist --firefox=/Applications/Firefox.app/Contents/MacOS/firefox --start-url \"file://$PWD/test/test-page.html\""
   },
   "devDependencies": {
