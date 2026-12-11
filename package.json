@@ -1,0 +1,17 @@
+{
+  "name": "abgehts-extension",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Replaces letters, digits, punctuation and CJK characters in page text with the emojis that contain them.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test",
+    "start": "npm run build && web-ext run -s dist --firefox=/Applications/Firefox.app/Contents/MacOS/firefox --start-url \"file://$PWD/test/test-page.html\""
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "jsdom": "^31.2.0",
+    "web-ext": "^10.9.0"
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "tiers": {
+    "letters": {
+      "label": "Single letters (A, B, O, P, M, i)",
+      "defaultEnabled": true,
+      "caseSensitive": false,
+      "entries": {
+        "A": "🅰️",
+        "B": "🅱️",
+        "O": "🅾️",
+        "P": "🅿️",
+        "M": "Ⓜ️",
+        "I": "ℹ️"
+      }
+    },
+    "sequences": {
+      "label": "Letter sequences (OK, SOS, COOL, …)",
+      "defaultEnabled": true,
+      "caseSensitive": false,
+      "entries": {
+        "1234": "🔢",
+        "AB": "🆎",
+        "CL": "🆑",
+        "COOL": "🆒",
+        "FREE": "🆓",
+        "ID": "🆔",
+        "NEW": "🆕",
+        "NG": "🆖",
+        "OK": "🆗",
+        "SOS": "🆘",
+        "UP!": "🆙",
+        "UP": "🆙",
+        "VS": "🆚",
+        "ATM": "🏧",
+        "WC": "🚾",
+        "TOP": "🔝",
+        "BACK": "🔙",
+        "END": "🔚",
+        "ON!": "🔛",
+        "ON": "🔛",
+        "SOON": "🔜",
+        "TM": "™️",
+        "(C)": "©️",
+        "©": "©️",
+        "(R)": "®️",
+        "®": "®️"
+      },
+      "caseSensitiveEntries": {
+        "ABCD": "🔠",
+        "abcd": "🔡",
+        "abc": "🔤"
+      }
+    },
+    "digits": {
+      "label": "Digits and keycaps (0–9, 10, 100, #, *)",
+      "defaultEnabled": true,
+      "caseSensitive": true,
+      "entries": {
+        "0": "0️⃣",
+        "1": "1️⃣",
+        "2": "2️⃣",
+        "3": "3️⃣",
+        "4": "4️⃣",
+        "5": "5️⃣",
+        "6": "6️⃣",
+        "7": "7️⃣",
+        "8": "8️⃣",
+        "9": "9️⃣",
+        "10": "🔟",
+        "100": "💯",
+        "#": "#️⃣",
+        "*": "*️⃣"
+      }
+    },
+    "punctuation": {
+      "label": "Punctuation and math (! ? + - = …)",
+      "defaultEnabled": true,
+      "caseSensitive": true,
+      "entries": {
+        "!!": "‼️",
+        "!?": "⁉️",
+        "!": "❗",
+        "?": "❓",
+        "+": "➕",
+        "-": "➖",
+        "÷": "➗",
+        "×": "✖️",
+        "=": "🟰",
+        "~": "〰️"
+      }
+    },
+    "cjk": {
+      "label": "CJK characters (月, 空, 可, …)",
+      "defaultEnabled": true,
+      "caseSensitive": true,
+      "entries": {
+        "月": "🈷️",
+        "得": "🉐",
+        "満": "🈵",
+        "割": "🈹",
+        "禁": "🈲",
+        "合": "🈴",
+        "営": "🈺",
+        "指": "🈯",
+        "空": "🈳",
+        "可": "🉑",
+        "有": "🈶",
+        "無": "🈚",
+        "申": "🈸",
+        "秘": "㊙️",
+        "祝": "㊗️",
+        "ココ": "🈁",
+        "サ": "🈂️"
+      }
+    },
+    "chaos": {
+      "label": "Chaos mode (⭕ ❌ 💤 🔞 and 🇦–🇿 for every other letter)",
+      "defaultEnabled": false,
+      "caseSensitive": false,
+      "regionalIndicators": true,
+      "entries": {
+        "18": "🔞",
+        "O": "⭕",
+        "X": "❌",
+        "ZZZ": "💤",
+        "ZZ": "💤"
+      }
+    }
+  }
+}

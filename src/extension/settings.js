@@ -1,0 +1,91 @@
+/**
+ * Extension settings: defaults, validation and persistence.
+ * Pure and dependency-injected so it can be tested in node.
+ */
+
+/**
+ * @typedef {{ [tierId: string]: boolean }} TierFlags
+ * @typedef {{ tiers: TierFlags, wholeWords: boolean }} Settings
+ * @typedef {{ tiers: { [tierId: string]: { label: string, defaultEnabled: boolean } } }} Mappings
+ * @typedef {{ get(key: string): Promise<Record<string, unknown>>, set(items: Record<string, unknown>): Promise<void> }} StorageArea
+ */
+
+/** Display order of tiers. JSON key order is not relied upon. */
+export const TIER_ORDER = Object.freeze(["letters", "sequences", "digits", "punctuation", "cjk", "chaos"]);
+
+const STORAGE_KEY = "settings";
+
+/**
+ * Tier ids present in the mappings, in display order.
+ * @param {Mappings} mappings
+ * @returns {string[]}
+ */
+export function orderedTierIds(mappings) {
+  return TIER_ORDER.filter((id) => id in mappings.tiers);
+}
+
+/**
+ * @param {Mappings} mappings
+ * @returns {Settings}
+ */
+export function defaultSettings(mappings) {
+  /** @type {TierFlags} */
+  const tiers = {};
+  for (const id of orderedTierIds(mappings)) {
+    tiers[id] = mappings.tiers[id].defaultEnabled === true;
+  }
+  return { tiers, wholeWords: false };
+}
+
+/**
+ * @param {unknown} value
+ * @returns {value is Record<string, unknown>}
+ */
+function isObject(value) {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+/**
+ * Overlay boolean flags from `stored` onto `defaults`, keeping only known keys.
+ * @param {TierFlags} defaults
+ * @param {unknown} stored
+ * @returns {TierFlags}
+ */
+function mergeTiers(defaults, stored) {
+  const tiers = { ...defaults };
+  if (!isObject(stored)) return tiers;
+  for (const id of Object.keys(tiers)) {
+    if (typeof stored[id] === "boolean") tiers[id] = stored[id];
+  }
+  return tiers;
+}
+
+/**
+ * Defaults overlaid with valid, known values from stored settings.
+ * @param {unknown} stored
+ * @param {Settings} defaults
+ * @returns {Settings}
+ */
+export function mergeSettings(stored, defaults) {
+  const source = isObject(stored) ? stored : {};
+  const wholeWords = typeof source.wholeWords === "boolean" ? source.wholeWords : defaults.wholeWords;
+  return { tiers: mergeTiers(defaults.tiers, source.tiers), wholeWords };
+}
+
+/**
+ * @param {StorageArea} storageArea e.g. api.storage.sync
+ * @param {Mappings} mappings
+ * @returns {{ load(): Promise<Settings>, save(settings: Settings): Promise<void> }}
+ */
+export function createSettingsStore(storageArea, mappings) {
+  const defaults = defaultSettings(mappings);
+  return {
+    async load() {
+      const items = await storageArea.get(STORAGE_KEY);
+      return mergeSettings(items?.[STORAGE_KEY], defaults);
+    },
+    async save(settings) {
+      await storageArea.set({ [STORAGE_KEY]: mergeSettings(settings, defaults) });
+    },
+  };
+}
