@@ -1,6 +1,6 @@
 # 🆗 abgehts
 
-A Firefox extension that swaps letters, digits, punctuation and CJK characters in page text
+A Firefox and Chrome extension that swaps letters, digits, punctuation and CJK characters in page text
 for the emojis that already contain them: `OK` → 🆗, `SOS` → 🆘, `100` → 💯, `A` → 🅰️, `!!` → ‼️, `空` → 🈳.
 
 The toolbar button toggles conversion per tab, and its icon shows the current state:
@@ -12,26 +12,48 @@ While a tab is emojified, content added to it later is converted too. Reloading 
 
 ## Development
 
-Requirements: Node 22+, Firefox (`brew install --cask firefox`).
+Requirements:
+
+- Node 22+
+- Firefox 140 or newer: `brew install --cask firefox`
+- Chrome or Chromium, installed normally. Set `CHROME_PATH` to pick a specific one.
 
 ```sh
 npm install
-npm test        # unit tests (core + DOM engine via jsdom + settings)
-npm run build   # bundles into dist/
-npm start       # builds, then opens Firefox with the extension and test/test-page.html loaded
 ```
 
-After `npm start`, click the `AB` toolbar button on the test page. Expected output is shown in
-`<code>` cells, which the extension deliberately leaves alone.
+| Script | What it does |
+|---|---|
+| `npm test` | Unit tests: core, DOM engine via jsdom, settings, build targets. |
+| `npm run build` | Builds every browser into `dist/<browser>/`. |
+| `npm run build:firefox` | Builds `dist/firefox/` only. |
+| `npm run build:chrome` | Builds `dist/chrome/` only. |
+| `npm start` / `npm run start:firefox` | Builds Firefox, opens it with the extension and the test page. |
+| `npm run start:chrome` | Builds Chrome, opens it with the extension and the test page. |
+| `npm run package` | Builds, then zips both browsers into `web-ext-artifacts/abgehts-<browser>-<version>.zip`. |
+
+After `npm start` (or `npm run start:chrome`), click the `AB` toolbar button on the test page. Expected output is
+shown in `<code>` cells, which the extension deliberately leaves alone.
+
+To open another page instead, pass its URL: `npm run start:chrome -- https://example.org`.
 
 ### Load in your everyday Firefox
 
-1. `npm run build`
+1. `npm run build:firefox`
 2. Open `about:debugging` → **This Firefox** → **Load Temporary Add-on…**
-3. Select `dist/manifest.json`.
+3. Select `dist/firefox/manifest.json`.
 
 Tier toggles (letters, sequences, digits, punctuation, CJK, chaos mode) and whole-word matching are in the
 extension's options (`about:addons` → abgehts → Options). Changes apply the next time you turn it on for a page.
+
+### Load in your everyday Chrome
+
+1. `npm run build:chrome`
+2. Open `chrome://extensions` and turn on **Developer mode**.
+3. Click **Load unpacked** and pick the `dist/chrome` folder.
+
+Options: right-click the toolbar icon → **Options** (or **Details** → **Extension options**). After a rebuild,
+click the reload icon on the extension's card.
 
 ## Layout
 
@@ -40,10 +62,18 @@ extension's options (`about:addons` → abgehts → Options). Changes apply the 
 | `src/core/` | Pure string library: `createEmojifier(mappings, options)`. No DOM, no browser APIs. |
 | `src/core/mappings.json` | The mapping table. Add entries here, no code change needed. |
 | `src/dom/` | Generic DOM engine: `startTextTransformer(root, transform)` applies any text transform to a page, including later changes. Knows nothing about emojis. |
-| `src/extension/` | WebExtension glue for Firefox: manifest, background, content script, options page. |
+| `src/extension/` | Shared WebExtension glue for all browsers: background, content script, options page. |
+| `src/extension/manifest.json` | Base manifest shared by all browsers. |
+| `src/extension/manifest.<browser>.json` | Per-browser overlay (background type, Gecko ID, minimum version), deep-merged into the base at build time. |
+| `scripts/targets.mjs` | Browser targets (esbuild target, overlay, web-ext target) and `mergeManifest`. No I/O. |
+| `scripts/start.mjs` | Builds one browser and launches it via `web-ext run`. |
+| `src/extension/icons/` | Toolbar and extension icons as PNGs (Chrome does not accept SVG icons). |
+| `build.mjs` | Bundles with esbuild and writes `dist/<browser>/`, one folder per target. |
 
-To port to Chrome or Safari, add another adapter next to `src/extension/` (for Chrome:
-`background.service_worker` in the manifest). `core` and `dom` are reused unchanged.
+### Adding a browser
+
+Add a row to `TARGETS` in `scripts/targets.mjs` and a `src/extension/manifest.<browser>.json` overlay.
+The JS in `core`, `dom` and `extension` is reused unchanged.
 
 ### Why plain JavaScript (and no WebAssembly or workers)
 
