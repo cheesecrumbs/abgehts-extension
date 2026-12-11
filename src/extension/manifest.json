@@ -1,14 +1,19 @@
 {
   "manifest_version": 3,
   "name": "🆗 abgehts",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Replaces letters, digits, punctuation and CJK characters in page text with the emojis that contain them (🅰️, 🆗, 🆘, 🔟, ❗ …).",
+  "icons": {
+    "48": "icons/ab-emoji.svg",
+    "96": "icons/ab-emoji.svg"
+  },
   "permissions": [
     "activeTab",
     "scripting",
     "storage"
   ],
   "action": {
+    "default_icon": "icons/ab-plain.svg",
     "default_title": "Emojify this page"
   },
   "background": {
