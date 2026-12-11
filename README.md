@@ -10,6 +10,19 @@ The toolbar button toggles conversion per tab, and its icon shows the current st
 
 While a tab is emojified, content added to it later is converted too. Reloading the page resets it to off.
 
+## What it looks like
+
+| | Off | On |
+|---|---|---|
+| **Firefox** | ![Wikipedia's "OK" article in Firefox, extension off](docs/screenshots/firefox-before.jpg) | ![The same article in Firefox with the extension on](docs/screenshots/firefox-after.jpg) |
+| **Chrome** | ![Wikipedia's "OK" article in Chrome, extension off](docs/screenshots/chrome-before.jpg) | ![The same article in Chrome with the extension on](docs/screenshots/chrome-after.jpg) |
+
+<sub>Screenshots show the Wikipedia article [“OK”](https://en.wikipedia.org/wiki/OK), text licensed under
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Photo
+[“OK-button – Macro photography of a remote control”](https://commons.wikimedia.org/wiki/File:OK-button_-_Macro_photography_of_a_remote_control.jpg)
+by Maximilian Schönherr, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Wikipedia is a trademark
+of the Wikimedia Foundation; this project is not affiliated with it. The screenshots are shared under CC BY-SA 4.0.</sub>
+
 ## Development
 
 Requirements:
