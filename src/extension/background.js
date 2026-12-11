@@ -1,9 +1,17 @@
 import { api } from "./browser-api.js";
 
+/**
+ * Toolbar icon sizes, as PNGs: Chrome does not accept SVG action icons.
+ * @param {string} name icon file name without size and extension
+ */
+function iconPaths(name) {
+  return { 16: `icons/${name}-16.png`, 32: `icons/${name}-32.png` };
+}
+
 /** Toolbar icon and tooltip per state. The icon shows the current state. */
 const STATES = {
-  on: { path: "icons/ab-emoji.svg", title: "Restore original text" },
-  off: { path: "icons/ab-plain.svg", title: "Emojify this page" }
+  on: { path: iconPaths("ab-emoji"), title: "Restore original text" },
+  off: { path: iconPaths("ab-plain"), title: "Emojify this page" }
 };
 
 /** Shows the given state on the toolbar button of one tab. */

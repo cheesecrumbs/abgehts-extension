@@ -15,8 +15,7 @@ const STATIC_FILES = [
   "manifest.json",
   "options/options.html",
   "options/options.css",
-  "icons/ab-emoji.svg",
-  "icons/ab-plain.svg"
+  "icons"
 ];
 
 async function bundleScripts() {
@@ -34,9 +33,9 @@ async function bundleScripts() {
 async function copyStaticFiles() {
   await Promise.all(
     STATIC_FILES.map(async (file) => {
-      // Create the target folder first (e.g. dist/icons/).
+      // Create the parent folder first (e.g. dist/options/).
       await mkdir(dirname(`${OUT}/${file}`), { recursive: true });
-      await cp(`${SRC}/${file}`, `${OUT}/${file}`, { force: true });
+      await cp(`${SRC}/${file}`, `${OUT}/${file}`, { force: true, recursive: true });
     })
   );
 }

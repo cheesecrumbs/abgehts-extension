@@ -4,8 +4,10 @@
   "version": "1.2.0",
   "description": "Replaces letters, digits, punctuation and CJK characters in page text with the emojis that contain them (🅰️, 🆗, 🆘, 🔟, ❗ …).",
   "icons": {
-    "48": "icons/ab-emoji.svg",
-    "96": "icons/ab-emoji.svg"
+    "16": "icons/ab-emoji-16.png",
+    "32": "icons/ab-emoji-32.png",
+    "48": "icons/ab-emoji-48.png",
+    "128": "icons/ab-emoji-128.png"
   },
   "permissions": [
     "activeTab",
@@ -13,7 +15,10 @@
     "storage"
   ],
   "action": {
-    "default_icon": "icons/ab-plain.svg",
+    "default_icon": {
+      "16": "icons/ab-plain-16.png",
+      "32": "icons/ab-plain-32.png"
+    },
     "default_title": "Emojify this page"
   },
   "background": {
