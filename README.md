@@ -68,6 +68,40 @@ extension's options (`about:addons` → abgehts → Options). Changes apply the 
 Options: right-click the toolbar icon → **Options** (or **Details** → **Extension options**). After a rebuild,
 click the reload icon on the extension's card.
 
+## CI and releases
+
+Every pull request runs the tests and builds the Firefox and Chrome extensions (`.github/workflows/ci.yml`).
+The Firefox build is also checked with `web-ext lint`. You can download each build's zip from the run's
+artifacts.
+
+```mermaid
+flowchart LR
+  subgraph PR["Pull request"]
+    direction LR
+    pr([PR opened / updated]) --> test[test<br/>npm test]
+    pr --> bf["build (firefox)<br/>build · web-ext lint · zip"]
+    pr --> bc["build (chrome)<br/>build · zip"]
+    test & bf & bc --> merge{all green?<br/>merge allowed}
+  end
+  subgraph MAIN["Push to main"]
+    direction LR
+    push([merge to main]) --> ci[CI: test + both builds]
+    push --> rel[release<br/>npm test · next version · build · zip]
+    rel --> gh[(GitHub Release vX.Y.Z<br/>firefox + chrome zips)]
+  end
+  merge --> push
+```
+
+Every merge to `main` publishes a GitHub Release with both zips (`.github/workflows/release.yml`). Pushes that
+only change Markdown or `docs/` don't publish one. The release workflow picks the version this way:
+
+- If the version in `src/extension/manifest.json` has no tag yet, the release uses it as is.
+- Otherwise the release takes the highest tagged patch for that major.minor and adds one: `1.3.0` → `1.3.1` → `1.3.2` …
+
+The patch number goes up by itself. For a minor or major release, raise the version in `manifest.json` in your PR
+(e.g. to `1.4.0`). The version in `manifest.json` can lag behind the latest release, so the release tag is the
+real version.
+
 ## Layout
 
 | Path | Role |
@@ -79,6 +113,7 @@ click the reload icon on the extension's card.
 | `src/extension/manifest.json` | Base manifest shared by all browsers. |
 | `src/extension/manifest.<browser>.json` | Per-browser overlay (background type, Gecko ID, minimum version), deep-merged into the base at build time. |
 | `scripts/targets.mjs` | Browser targets (esbuild target, overlay, web-ext target) and `mergeManifest`. No I/O. |
+| `scripts/next-version.mjs` | Computes the next release version from the manifest and git tags. |
 | `scripts/start.mjs` | Builds one browser and launches it via `web-ext run`. |
 | `src/extension/icons/` | Toolbar and extension icons as PNGs (Chrome does not accept SVG icons). |
 | `build.mjs` | Bundles with esbuild and writes `dist/<browser>/`, one folder per target. |

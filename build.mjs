@@ -4,6 +4,7 @@ import { dirname } from "node:path";
 import { TARGETS, mergeManifest } from "./scripts/targets.mjs";
 
 const SRC = "src/extension";
+const SEMVER = /^\d+\.\d+\.\d+$/;
 const DIST = "dist";
 
 const ENTRY_POINTS = {
@@ -49,6 +50,8 @@ async function bundleScripts(esbuildTarget, outdir) {
 async function writeManifest(overlayFile, outdir) {
   const [base, overlay] = await Promise.all([readJson("manifest.json"), readJson(overlayFile)]);
   const manifest = mergeManifest(base, overlay);
+  const { EXTENSION_VERSION } = process.env;
+  if (EXTENSION_VERSION) manifest.version = EXTENSION_VERSION;
   await writeFile(`${outdir}/manifest.json`, `${JSON.stringify(manifest, null, 2)}\n`);
 }
 
@@ -82,6 +85,12 @@ function resolveTargets(requested) {
   if (requested === undefined) return Object.keys(TARGETS);
   if (Object.hasOwn(TARGETS, requested)) return [requested];
   console.error(`Unknown target "${requested}". Valid targets: ${Object.keys(TARGETS).join(", ")}`);
+  process.exit(1);
+}
+
+const { EXTENSION_VERSION } = process.env;
+if (EXTENSION_VERSION && !SEMVER.test(EXTENSION_VERSION)) {
+  console.error(`EXTENSION_VERSION must look like 1.2.3, got "${EXTENSION_VERSION}"`);
   process.exit(1);
 }
 
